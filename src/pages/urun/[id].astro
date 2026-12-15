@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadAll } from '../../lib/data';
+import { productView, visibleProducts } from '../../lib/view';
+import { COUNTRY_NAME, COUNTRY_LOC } from '../../lib/types';
+import { money, pct, num, date, human, host } from '../../lib/format';
+
+export function getStaticPaths() {
+  return visibleProducts(loadAll()).map(p => ({ params: { id: p.id } }));
+}
+const d = loadAll();
+const v = productView(d, Astro.params.id!, new Date());
+const { product, rows } = v;
+const priced = rows.filter(r => r.local);
+const maxTry = Math.max(...priced.map(r => r.tryAmount ?? 0));
+const COLORS: Record<string, string> = { base: '#b9b0a0', kdv: '#e0a030', otv: '#c8102e', 'otv-maktu': '#8e0b20', 'otv-nispi': '#c8102e', trt: '#6b4fa0', gumruk: '#2c6fb0' };
+const color = (k: string) => COLORS[k] ?? '#3c8c7a';
+const legend = new Map<string, string>();
+for (const r of priced) for (const s of r.breakdown?.slices ?? []) if (!legend.has(s.key)) legend.set(s.key, s.label);
+const tr = rows[0];
+const taxShare = (r: typeof tr) => (r.breakdown && r.local ? (1 - r.breakdown.base / r.local.amount) * 100 : null);
+const others = priced.filter(r => r.country !== 'TR');
+let why = '';
+if (product.kind === 'tax' && tr.breakdown && tr.local) {
+  const big = [...tr.breakdown.slices.slice(1)].sort((a, b) => b.amount - a.amount)[0];
+  const low = others.filter(r => (r.breakdown?.slices.length ?? 0) > 1).sort((a, b) => taxShare(a)! - taxShare(b)!)[0];
+  why = `Türkiye'de ödenen fiyatın içindeki vergi payı: %${num(taxShare(tr)!, 0)}.`
+    + (big ? ` En büyük kalem ${big.label} (${money(big.amount, tr.local.currency)}).` : '')
+    + (low ? ` Karşılaştırma için ${COUNTRY_LOC[low.country]} bu oran %${num(taxShare(low)!, 0)}.` : '');
+} else if (product.kind === 'income' && tr.hours != null) {
+  const fewest = others.filter(r => r.hours != null).sort((a, b) => a.hours! - b.hours!)[0];
+  why = `Türkiye'de asgari ücretli biri bunun için ${num(tr.hours)} saat çalışıyor.`
+    + (fewest ? ` ${COUNTRY_LOC[fewest.country]} ${num(fewest.hours!)} saat yetiyor. Fark vergiden çok gelir ve kur farkından geliyor.` : '');
+}
+const maxHours = Math.max(...priced.map(r => r.hours ?? 0));
+const notes = priced.filter(r => r.taxNote);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`${product.name} · Fiyat Farkı`}>
+  <p class="muted"><a href={`${base}/`}>← Tüm ürünler</a></p>
+  <h1>{product.name}</h1>
+  <p class="muted">Birim: {product.unit} · Kur tarihi: {d.rates.date} ({host(d.rates.source)})</p>
+
+  {why && <p class="why"><strong>Neden?</strong> {why}</p>}
+
+  {product.kind === 'tax' && (
+    <section>
+      <h2>Fiyatın içinde ne var?</h2>
+      <p class="muted">Çubuk uzunluğu fiyatın TL karşılığıdır. Renkler fiyatın hangi kısmının vergi olduğunu gösterir.</p>
+      <div class="legend">{[...legend].map(([k, l]) => <span><i style={`background:${color(k)}`}></i>{l}</span>)}</div>
+      <div class="bars">
+        {priced.map(r => (
+          <div class:list={['bar-row', { tr: r.country === 'TR' }]}>
+            <span class="label">{COUNTRY_NAME[r.country]}</span>
+            <div class="bar" style={`width:${((r.tryAmount ?? 0) / maxTry) * 100}%`}>
+              {r.breakdown
+                ? r.breakdown.slices.map(s => <span title={`${s.label}: ${money(s.amount, r.local!.currency)}`} style={`flex:${s.amount};background:${color(s.key)}`}></span>)
+                : <span style={`flex:1;background:${color('base')}`}></span>}
+            </div>
+            <span class="val mono">{taxShare(r) != null ? `%${num(taxShare(r)!, 0)} vergi` : '—'}</span>
+          </div>
+        ))}
+      </div>
+      {notes.length > 0 && <ul class="notes">{notes.map(r => <li><strong>{COUNTRY_NAME[r.country]}:</strong> {r.taxNote}</li>)}</ul>}
+    </section>
+  )}
+
+  {product.kind === 'income' && (
+    <section>
+      <h2>Kaç saat çalışmak gerekiyor?</h2>
+      <p class="muted">Ürün fiyatı, o ülkenin saatlik brüt asgari ücretine bölündü.</p>
+      <div class="bars">
+        {priced.map(r => (
+          <div class:list={['bar-row', { tr: r.country === 'TR' }]}>
+            <span class="label">{COUNTRY_NAME[r.country]}</span>
+            {r.hours != null
+              ? <div class="bar" style={`width:${(r.hours / maxHours) * 100}%`}><span style="flex:1;background:var(--ink)"></span></div>
+              : <span class="muted small">asgari ücret yok</span>}
+            <span class="val mono">{r.hours != null ? `${num(r.hours)} sa` : ''}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <h2>Ülke ülke fiyatlar</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Ülke</th><th class="num">Yerel fiyat</th><th class="num">TL karşılığı</th><th class="num">Türkiye'ye göre</th><th>Kaynak</th></tr></thead>
+    <tbody>
+      {rows.map(r => (
+        <tr class:list={{ tr: r.country === 'TR' }}>
+          <td>{COUNTRY_NAME[r.country]}</td>
+          {r.local ? <>
+            <td class="num">{money(r.local.amount, r.local.currency)}</td>
+            <td class="num">{r.tryAmount != null ? money(r.tryAmount, 'TRY') : 'kur yok'}</td>
+            <td class="num">{r.country !== 'TR' && r.tryAmount && tr.tryAmount ? pct(((tr.tryAmount - r.tryAmount) / r.tryAmount) * 100) : ''}</td>
+            <td><a href={human(r.local.source)} rel="nofollow noopener">{host(r.local.source)}</a> · {date(r.local.fetchedAt)} {r.stale && <span class="badge">güncellenemedi</span>}</td>
+          </> : <td colspan="4" class="muted">veri yok</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="muted small">"Türkiye'ye göre" sütunu: Türkiye fiyatı o ülkedeki fiyattan yüzde kaç fazla (+) ya da az (−).</p>
+</Base>
+<style>
+  .why { font-size:19px; max-width:720px; background:var(--card); border-left:4px solid var(--tr); padding:14px 18px; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; margin:8px 0 14px; }
+  .legend i { display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; }
+  .bars { display:flex; flex-direction:column; gap:8px; }
+  .bar-row { display:grid; grid-template-columns:130px 1fr 100px; align-items:center; gap:10px; }
+  .bar-row.tr .label { color:var(--tr); font-weight:600; }
+  .bar { display:flex; height:22px; min-width:2px; }
+  .bar span { display:block; height:100%; }
+  .val { text-align:right; font-size:14px; }
+  .notes { color:var(--muted); font-size:14px; padding-left:18px; }
+  .small { font-size:13px; }
+  @media (max-width:560px) { .bar-row { grid-template-columns:92px 1fr 64px; font-size:13px; } }
+</style>

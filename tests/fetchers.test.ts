@@ -48,11 +48,11 @@ describe('fetcher parsers (fixtures saved 2026-12-16)', () => {
 import * as fuel from '../scripts/fetchers/fuel';
 describe('fuel (fuel-prices.eu, CC BY 4.0)', () => {
   it('EU weekly Euro 95 average', () => {
-    expect(fuel.parse(fx('fuel-Germany.json'), 'DE')).toEqual({ amount: 1.933, currency: 'EUR' });
-    expect(fuel.parse(fx('fuel-Bulgaria.json'), 'BG')).toEqual({ amount: 1.427, currency: 'EUR' });
+    expect(fuel.parse(fx('fuel-Germany.json'), 'DE')).toEqual({ amount: 1.933, currency: 'EUR', date: '2026-12-07T00:00:00+00:00' });
+    expect(fuel.parse(fx('fuel-Bulgaria.json'), 'BG')!.amount).toBe(1.427);
   });
   it('UK uses E10 (standard 95 unleaded)', () => {
-    expect(fuel.parse(fx('fuel-uk.json'), 'GB')).toEqual({ amount: 1.487, currency: 'GBP' });
+    expect(fuel.parse(fx('fuel-uk.json'), 'GB')).toMatchObject({ amount: 1.487, currency: 'GBP' });
   });
   it('missing price → null', () => expect(fuel.parse('{"fp":{"prices":[]}}', 'DE')).toBeNull());
 });

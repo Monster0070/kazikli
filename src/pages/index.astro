@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadAll } from '../lib/data';
+import { productView, visibleProducts } from '../lib/view';
+import { COUNTRY_NAME } from '../lib/types';
+import { money, pct } from '../lib/format';
+
+const d = loadAll();
+const now = new Date();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const views = visibleProducts(d).map(p => productView(d, p.id, now));
+const CAT: Record<string, string> = { telefon: 'Elektronik', konsol: 'Elektronik', otomobil: 'Otomobil', sigara: 'Tütün', akaryakit: 'Akaryakıt', yemek: 'Yemek', abonelik: 'Dijital abonelikler', gida: 'Gıda', konut: 'Konut' };
+const groups = new Map<string, typeof views>();
+for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.set(g, [...(groups.get(g) ?? []), v]); }
+---
+<Base title="Fiyat Farkı · Türkiye ve dünya fiyatları">
+  <h1>Türkiye'de neden <em>bu fiyat</em>?</h1>
+  <p class="lede">Aynı ürünün Türkiye'deki fiyatını 6 ülkeyle karşılaştırıyoruz. Farkın ne kadarının vergiden, ne kadarının kurdan ve gelirden geldiğini gösteriyoruz.</p>
+  {[...groups].map(([g, vs]) => (
+    <section>
+      <h2>{g}</h2>
+      <div class="grid">
+        {vs.map(v => {
+          const tr = v.rows[0];
+          return (
+            <a class="card" href={`${base}/urun/${v.product.id}/`}>
+              <span class="kind">{v.product.kind === 'tax' ? 'Vergi farkı' : 'Gelir farkı'}</span>
+              <strong>{v.product.name}</strong>
+              <span class="tr mono">{tr.local ? money(tr.local.amount, tr.local.currency) : 'Türkiye: veri yok'}</span>
+              {v.trDiffPercent != null && v.cheapest && (
+                <span class={v.trDiffPercent > 0 ? 'diff up' : 'diff down'}>
+                  {v.cheapest.country === 'TR'
+                    ? <>En ucuz Türkiye ({pct(v.trDiffPercent)} sonraki ülkeye göre)</>
+                    : <>En ucuz {COUNTRY_NAME[v.cheapest.country]} · Türkiye {pct(v.trDiffPercent)}</>}
+                </span>
+              )}
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  em { font-style:italic; color:var(--tr); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .card { display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:transform .12s, box-shadow .12s; }
+  .card:hover { transform:translateY(-2px); box-shadow:4px 4px 0 var(--ink); border-color:var(--ink); }
+  .kind { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+  strong { font:600 19px var(--serif); }
+  .tr { font-size:22px; }
+  .diff { font-size:14px; font-weight:500; }
+  .up { color:var(--tr); } .down { color:var(--ok); }
+</style>

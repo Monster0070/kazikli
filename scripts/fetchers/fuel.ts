@@ -12,8 +12,9 @@ const URLS: Partial<Record<Country, string>> = {
 const CODE: Partial<Record<Country, string>> = { GB: 'E10' };
 
 export function parse(body: string, c: Country): Parsed {
-  const prices: { fuel_code?: string; value?: number; currency?: string }[] = JSON.parse(body)?.fp?.prices ?? [];
+  const fp = JSON.parse(body)?.fp;
+  const prices: { fuel_code?: string; value?: number; currency?: string }[] = fp?.prices ?? [];
   const p = prices.find(x => x.fuel_code === (CODE[c] ?? 'E5') && typeof x.value === 'number');
-  return p ? { amount: p.value!, currency: p.currency as Currency } : null;
+  return p ? { amount: p.value!, currency: p.currency as Currency, ...(fp.updated ? { date: fp.updated } : {}) } : null;
 }
 export const fetcher = pageFetcher(URLS, parse);

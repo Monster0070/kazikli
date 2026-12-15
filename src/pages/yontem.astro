@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadAll } from '../lib/data';
+import { COUNTRIES, COUNTRY_NAME } from '../lib/types';
+import { visibleProducts } from '../lib/view';
+import { money, human, host } from '../lib/format';
+const d = loadAll();
+const hidden = d.products.filter(p => !visibleProducts(d).includes(p));
+const sources = new Map<string, Set<string>>();
+for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {})) {
+  const h = host(e!.source); sources.set(h, (sources.get(h) ?? new Set()).add(p.name));
+}
+---
+<Base title="Yöntem · Fiyat Farkı">
+  <h1>Yöntem</h1>
+  <p class="lede">Rakamların nereden geldiğini, ne sıklıkla güncellendiğini ve neyi göstermediğini burada anlatıyoruz.</p>
+  <h2>Güncelleme</h2>
+  <p>Apple, Samsung, Spotify, Netflix, Big Mac endeksi, AB ve İngiltere akaryakıt fiyatları ile döviz kurları her gece otomatik çekilir. Bir kaynak çalışmazsa son geçerli fiyat tarihiyle birlikte kalır. 14 günden eski fiyatların yanında <span class="badge">güncellenemedi</span> uyarısı çıkar. Bir fiyat bir gecede %50'den fazla değişirse hatalı okunmuş sayılır ve eski değer korunur.</p>
+  <p>PS5, YouTube Premium, sigara, otomobil ve Türkiye benzin fiyatları elle girilir. Her birinin kaynağı ve tarihi tabloda yazılıdır.</p>
+  <h2>Vergi dökümü</h2>
+  <p>Satış fiyatından geriye doğru gidilerek vergisiz fiyat hesaplanır. Vergi oranları resmi kaynaklardan alınır. Doğrulanamayan vergiler hesaba katılmaz ve ürün sayfasında not olarak belirtilir. Bu yüzden bazı ülkelerde vergisiz fiyat olduğundan yüksek görünebilir.</p>
+  <h2>Çalışma saati</h2>
+  <p>Ürün fiyatı, o ülkenin saatlik <strong>brüt</strong> asgari ücretine bölünür.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Ülke</th><th class="num">Saatlik asgari ücret</th><th>Not</th><th>Kaynak</th></tr></thead>
+    <tbody>{COUNTRIES.map(c => { const w = d.wages[c]; return (
+      <tr><td>{COUNTRY_NAME[c]}</td><td class="num">{w.hourly != null ? money(w.hourly, w.currency) : '—'}</td><td>{w.note ?? ''}</td><td><a href={w.source}>{host(w.source)}</a></td></tr>); })}</tbody>
+  </table></div>
+  <h2>Fiyat kaynakları</h2>
+  <ul>{[...sources].map(([h, ps]) => <li><strong>{h}</strong>: {[...ps].join(', ')}</li>)}</ul>
+  <p>Döviz kuru: <a href={human(d.rates.source)}>{host(d.rates.source)}</a> ({d.rates.date}).</p>
+  {hidden.length > 0 && <>
+    <h2>Hazırlanıyor</h2>
+    <p>Şu ürünler için en az iki ülkeden kaynaklı veri bulunamadı, bu yüzden henüz gösterilmiyor: {hidden.map(p => p.name).join(', ')}.</p>
+  </>}
+  <h2>Sınırlamalar</h2>
+  <ul>
+    <li>ABD fiyatlarına satış vergisi dahil değildir. Vergi eyalete göre değişir.</li>
+    <li>Big Mac endeksinde Almanya için Euro bölgesi ortalaması kullanılır.</li>
+    <li>Bu site satın alma tavsiyesi vermez.</li>
+  </ul>
+</Base>

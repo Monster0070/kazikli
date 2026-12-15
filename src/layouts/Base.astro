@@ -1,0 +1,50 @@
+---
+const { title, description = 'Türkiye ile diğer ülkelerdeki fiyat farkları ve nedenleri.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href={`${base}/`}>Fiyat<span>Farkı</span></a>
+    <nav><a href={`${base}/`}>Ürünler</a><a href={`${base}/yontem/`}>Yöntem</a></nav>
+  </header>
+  <main><slot /></main>
+  <footer>Fiyatlar her gece güncellenir. Kaynaklar her satırda yazılıdır. Akaryakıt verisi: <a href="https://www.fuel-prices.eu">fuel-prices.eu</a> (CC BY 4.0).</footer>
+</body>
+</html>
+<style is:global>
+  :root { --ink:#1b1a17; --paper:#f4efe6; --card:#fffdf8; --muted:#6f685c; --line:#ddd4c4; --tr:#c8102e; --ok:#2f6b4f; --warn:#a85d00;
+    --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans); }
+  a { color:inherit; }
+  main { max-width:1080px; margin:0 auto; padding:24px 20px 64px; }
+  .top { max-width:1080px; margin:0 auto; padding:20px; display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--ink); }
+  .logo { font:800 26px var(--serif); text-decoration:none; letter-spacing:-.5px; }
+  .logo span { color:var(--tr); }
+  nav a { margin-left:18px; text-decoration:none; font-weight:500; }
+  nav a:hover { text-decoration:underline; }
+  h1, h2 { font-family:var(--serif); letter-spacing:-.5px; line-height:1.15; }
+  h1 { font-size:clamp(30px,5vw,48px); margin:28px 0 8px; }
+  h2 { font-size:24px; margin:40px 0 12px; }
+  .lede { color:var(--muted); max-width:640px; font-size:18px; }
+  .mono { font-family:var(--mono); }
+  .muted { color:var(--muted); }
+  .badge { display:inline-block; font-size:12px; padding:1px 7px; border-radius:99px; background:#f6e3c8; color:var(--warn); font-weight:600; }
+  footer { max-width:1080px; margin:0 auto; padding:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:640px; background:var(--card); }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; font-family:var(--mono); white-space:nowrap; }
+  tr.tr td { background:#fbe9ec; }
+</style>

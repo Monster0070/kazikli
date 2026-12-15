@@ -33,3 +33,9 @@ export interface Wage {
   hourly: number | null; currency: Currency; source: string; validFrom: string; note?: string;
 }
 export type Wages = Record<Country, Wage>;
+
+/** "-de/-da/-te/-ta" bulunma hali; arayüz cümleleri için. */
+export const COUNTRY_LOC: Record<Country, string> = {
+  TR: "Türkiye'de", DE: "Almanya'da", US: "ABD'de", GB: "Birleşik Krallık'ta",
+  GR: "Yunanistan'da", BG: "Bulgaristan'da", GE: "Gürcistan'da",
+};

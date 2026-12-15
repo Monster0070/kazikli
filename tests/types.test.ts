@@ -19,3 +19,10 @@ describe('products.json', () => {
     for (const c of COUNTRIES) expect(CURRENCY_OF[c]).toBeTruthy();
   });
 });
+
+import { COUNTRY_LOC } from '../src/lib/types';
+it('locative suffix follows Turkish vowel/consonant harmony', () => {
+  expect(COUNTRY_LOC.US).toBe("ABD'de");
+  expect(COUNTRY_LOC.GB).toBe("Birleşik Krallık'ta");
+  expect(COUNTRY_LOC.DE).toBe("Almanya'da");
+});

@@ -4,25 +4,25 @@
    "amount": 899,
    "currency": "USD",
    "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
-   "fetchedAt": "2026-12-15T23:56:22.196Z"
+   "fetchedAt": "2026-12-15T23:59:21.886Z"
   },
   "TR": {
    "amount": 99999,
    "currency": "TRY",
    "source": "https://www.apple.com/tr/shop/buy-iphone/iphone-17",
-   "fetchedAt": "2026-12-15T23:56:23.059Z"
+   "fetchedAt": "2026-12-15T23:59:21.975Z"
   },
   "DE": {
    "amount": 1099,
    "currency": "EUR",
    "source": "https://www.apple.com/de/shop/buy-iphone/iphone-17",
-   "fetchedAt": "2026-12-15T23:56:22.422Z"
+   "fetchedAt": "2026-12-15T23:59:23.036Z"
   },
   "GB": {
    "amount": 899,
    "currency": "GBP",
    "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-17",
-   "fetchedAt": "2026-12-15T23:56:23.022Z"
+   "fetchedAt": "2026-12-15T23:59:22.476Z"
   }
  },
  "galaxy-s": {
@@ -30,31 +30,31 @@
    "amount": 86999,
    "currency": "TRY",
    "source": "https://www.samsung.com/tr/smartphones/galaxy-s26/buy/",
-   "fetchedAt": "2026-12-15T23:56:23.569Z"
+   "fetchedAt": "2026-12-15T23:59:22.319Z"
   },
   "DE": {
    "amount": 1099,
    "currency": "EUR",
    "source": "https://www.samsung.com/de/smartphones/galaxy-s26/buy/",
-   "fetchedAt": "2026-12-15T23:56:23.612Z"
+   "fetchedAt": "2026-12-15T23:59:22.328Z"
   },
   "GB": {
    "amount": 959,
    "currency": "GBP",
    "source": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
-   "fetchedAt": "2026-12-15T23:56:23.561Z"
+   "fetchedAt": "2026-12-15T23:59:22.524Z"
   },
   "GR": {
    "amount": 1149,
    "currency": "EUR",
    "source": "https://www.samsung.com/gr/smartphones/galaxy-s26/buy/",
-   "fetchedAt": "2026-12-15T23:56:23.580Z"
+   "fetchedAt": "2026-12-15T23:59:22.491Z"
   },
   "BG": {
    "amount": 1099,
    "currency": "EUR",
    "source": "https://www.samsung.com/bg/smartphones/galaxy-s26/buy/",
-   "fetchedAt": "2026-12-15T23:56:23.705Z"
+   "fetchedAt": "2026-12-15T23:59:22.612Z"
   }
  },
  "spotify": {
@@ -62,43 +62,43 @@
    "amount": 115,
    "currency": "TRY",
    "source": "https://www.spotify.com/tr/premium/",
-   "fetchedAt": "2026-12-15T23:56:25.797Z"
+   "fetchedAt": "2026-12-15T23:59:26.050Z"
   },
   "DE": {
    "amount": 12.99,
    "currency": "EUR",
    "source": "https://www.spotify.com/de/premium/",
-   "fetchedAt": "2026-12-15T23:56:25.546Z"
+   "fetchedAt": "2026-12-15T23:59:24.664Z"
   },
   "US": {
    "amount": 12.99,
    "currency": "USD",
    "source": "https://www.spotify.com/us/premium/",
-   "fetchedAt": "2026-12-15T23:56:25.298Z"
+   "fetchedAt": "2026-12-15T23:59:26.048Z"
   },
   "GB": {
    "amount": 12.99,
    "currency": "GBP",
    "source": "https://www.spotify.com/uk/premium/",
-   "fetchedAt": "2026-12-15T23:56:25.421Z"
+   "fetchedAt": "2026-12-15T23:59:28.053Z"
   },
   "GR": {
    "amount": 8.99,
    "currency": "EUR",
    "source": "https://www.spotify.com/gr/premium/",
-   "fetchedAt": "2026-12-15T23:56:26.756Z"
+   "fetchedAt": "2026-12-15T23:59:30.804Z"
   },
   "BG": {
    "amount": 5.62,
    "currency": "EUR",
    "source": "https://www.spotify.com/bg/premium/",
-   "fetchedAt": "2026-12-15T23:56:28.005Z"
+   "fetchedAt": "2026-12-15T23:59:34.975Z"
   },
   "GE": {
    "amount": 5.49,
    "currency": "USD",
    "source": "https://www.spotify.com/ge/premium/",
-   "fetchedAt": "2026-12-15T23:56:27.357Z"
+   "fetchedAt": "2026-12-15T23:59:31.928Z"
   }
  },
  "netflix": {
@@ -106,43 +106,43 @@
    "amount": 389.99,
    "currency": "TRY",
    "source": "https://help.netflix.com/en/node/24926/tr",
-   "fetchedAt": "2026-12-15T23:56:26.204Z"
+   "fetchedAt": "2026-12-15T23:59:28.713Z"
   },
   "DE": {
    "amount": 15.99,
    "currency": "EUR",
    "source": "https://help.netflix.com/en/node/24926/de",
-   "fetchedAt": "2026-12-15T23:56:26.310Z"
+   "fetchedAt": "2026-12-15T23:59:28.831Z"
   },
   "US": {
    "amount": 19.99,
    "currency": "USD",
    "source": "https://help.netflix.com/en/node/24926/us",
-   "fetchedAt": "2026-12-15T23:56:26.420Z"
+   "fetchedAt": "2026-12-15T23:59:29.228Z"
   },
   "GB": {
    "amount": 13.99,
    "currency": "GBP",
    "source": "https://help.netflix.com/en/node/24926/gb",
-   "fetchedAt": "2026-12-15T23:56:26.597Z"
+   "fetchedAt": "2026-12-15T23:59:29.395Z"
   },
   "GR": {
    "amount": 12.49,
    "currency": "EUR",
    "source": "https://help.netflix.com/en/node/24926/gr",
-   "fetchedAt": "2026-12-15T23:56:26.702Z"
+   "fetchedAt": "2026-12-15T23:59:29.652Z"
   },
   "BG": {
    "amount": 8.99,
    "currency": "EUR",
    "source": "https://help.netflix.com/en/node/24926/bg",
-   "fetchedAt": "2026-12-15T23:56:26.864Z"
+   "fetchedAt": "2026-12-15T23:59:29.836Z"
   },
   "GE": {
    "amount": 11.79,
    "currency": "EUR",
    "source": "https://help.netflix.com/en/node/24926/ge",
-   "fetchedAt": "2026-12-15T23:56:26.868Z"
+   "fetchedAt": "2026-12-15T23:59:30.105Z"
   }
  },
  "bigmac": {
@@ -176,25 +176,25 @@
    "amount": 1.933,
    "currency": "EUR",
    "source": "https://www.fuel-prices.eu/Germany/?format=json",
-   "fetchedAt": "2026-12-15T23:56:27.725Z"
+   "fetchedAt": "2026-12-07T00:00:00.000Z"
   },
   "GR": {
    "amount": 1.881,
    "currency": "EUR",
    "source": "https://www.fuel-prices.eu/Greece/?format=json",
-   "fetchedAt": "2026-12-15T23:56:27.793Z"
+   "fetchedAt": "2026-12-07T00:00:00.000Z"
   },
   "BG": {
    "amount": 1.427,
    "currency": "EUR",
    "source": "https://www.fuel-prices.eu/Bulgaria/?format=json",
-   "fetchedAt": "2026-12-15T23:56:27.928Z"
+   "fetchedAt": "2026-12-07T00:00:00.000Z"
   },
   "GB": {
    "amount": 1.487,
    "currency": "GBP",
    "source": "https://www.fuel-prices.eu/live/uk/?format=json",
-   "fetchedAt": "2026-12-15T23:56:28.169Z"
+   "fetchedAt": "2026-12-15T16:07:09.000Z"
   }
  }
 }
