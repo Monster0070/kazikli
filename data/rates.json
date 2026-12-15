@@ -1,1 +1,12 @@
-{ "base": "TRY", "date": "", "perUnit": { "TRY": 1 }, "source": "" }
+{
+ "base": "TRY",
+ "date": "2026-12-15",
+ "perUnit": {
+  "TRY": 1,
+  "EUR": 55.04183179216204,
+  "USD": 51.237382794486855,
+  "GBP": 65.85012511523772,
+  "GEL": 19.78474200696423
+ },
+ "source": "https://www.exchangerate-api.com"
+}

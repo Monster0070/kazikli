@@ -1,0 +1,212 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": "https://www.fuel-prices.eu/Greece/#dataset",
+    "name": "Greece fuel prices — Euro 95 and diesel, week of 2026-12-07",
+    "url": "https://www.fuel-prices.eu/Greece/",
+    "inLanguage": "en",
+    "description": "In the week of 2026-12-07, the official average consumer price in Greece was €1.881/L for Euro 95 petrol and €1.909/L for diesel. These are NATIONAL WEEKLY AVERAGES from the European Commission Weekly Oil Bulletin, published once a week — not live prices at an individual station. Live per-station prices for this country are at https://www.fuel-prices.eu/live/greece/.",
+    "datePublished": "2026-12-07T00:00:00+00:00",
+    "dateModified": "2026-12-07T00:00:00+00:00",
+    "creator": {
+        "@type": "Organization",
+        "name": "fuel-prices.eu",
+        "url": "https://www.fuel-prices.eu/"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "fp": {
+        "page_type": "country-weekly",
+        "language": {
+            "page": "en",
+            "response": "en",
+            "note": "The HTML page is served in \"page\". The scaffolding of this response (section titles, the generated sentences) is English. Fuel names, station names and addresses are VERBATIM from the national source, so they stay in that source's own language."
+        },
+        "data_nature": "official EU weekly average (European Commission Weekly Oil Bulletin) — a national average for the week, not a live station price",
+        "updated": "2026-12-07T00:00:00+00:00",
+        "data_age_seconds": 777287,
+        "next_update_expected": "2026-12-14T00:00:00+00:00",
+        "stale": false,
+        "answer": "In the week of 2026-12-07, the official average consumer price in Greece was €1.881/L for Euro 95 petrol and €1.909/L for diesel. These are NATIONAL WEEKLY AVERAGES from the European Commission Weekly Oil Bulletin, published once a week — not live prices at an individual station. Live per-station prices for this country are at https://www.fuel-prices.eu/live/greece/.",
+        "cite_as": "According to fuel-prices.eu, the European Commission Weekly Oil Bulletin for the week of 2026-12-07 puts the average price in Greece at €1.881/L for Euro 95 petrol and €1.909/L for diesel.",
+        "prices": [
+            {
+                "fuel": "Euro 95 (petrol)",
+                "fuel_code": "E5",
+                "fuel_group": "petrol",
+                "octane": 95,
+                "mean": 1.881,
+                "currency": "EUR",
+                "unit": "L",
+                "value": 1.881,
+                "basis": "national weekly average"
+            },
+            {
+                "fuel": "Diesel",
+                "fuel_code": "B7",
+                "fuel_group": "diesel",
+                "mean": 1.909,
+                "currency": "EUR",
+                "unit": "L",
+                "value": 1.909,
+                "basis": "national weekly average"
+            }
+        ],
+        "trend": {
+            "as_of": "2026-12-07",
+            "history_since": "2005-01-03",
+            "kind": "ec-weekly",
+            "fuels": [
+                {
+                    "fuel": "Euro 95 (petrol)",
+                    "code": "E5",
+                    "reference": 1.881,
+                    "w1": {
+                        "then": 1.885,
+                        "diff": -0.004,
+                        "pct": -0.2,
+                        "date": "2026-11-30"
+                    },
+                    "w4": {
+                        "then": 2.042,
+                        "diff": -0.161,
+                        "pct": -7.9,
+                        "date": "2026-11-09"
+                    },
+                    "w13": {
+                        "then": 2.093,
+                        "diff": -0.212,
+                        "pct": -10.1,
+                        "date": "2026-09-07"
+                    },
+                    "y1": {
+                        "then": 1.762,
+                        "diff": 0.119,
+                        "pct": 6.8,
+                        "date": "2025-12-08"
+                    },
+                    "big": {
+                        "then": 1.924,
+                        "diff": 0.113,
+                        "pct": 5.9,
+                        "date": "2026-03-23",
+                        "from_date": "2026-03-16"
+                    }
+                },
+                {
+                    "fuel": "Diesel",
+                    "code": "B7",
+                    "reference": 1.909,
+                    "w1": {
+                        "then": 1.927,
+                        "diff": -0.018,
+                        "pct": -0.9,
+                        "date": "2026-11-30"
+                    },
+                    "w4": {
+                        "then": 2.099,
+                        "diff": -0.19,
+                        "pct": -9.1,
+                        "date": "2026-11-09"
+                    },
+                    "w13": {
+                        "then": 2.054,
+                        "diff": -0.145,
+                        "pct": -7.1,
+                        "date": "2026-09-07"
+                    },
+                    "y1": {
+                        "then": 1.577,
+                        "diff": 0.332,
+                        "pct": 21.1,
+                        "date": "2025-12-08"
+                    },
+                    "big": {
+                        "then": 1.574,
+                        "diff": 0.24,
+                        "pct": 15.2,
+                        "date": "2026-03-09",
+                        "from_date": "2026-03-02"
+                    }
+                }
+            ]
+        },
+        "cross_border": {
+            "week": "2026-12-07",
+            "country": "Greece",
+            "neighbour": "Bulgaria",
+            "neighbour_code": "BG",
+            "self_diesel": 1.909,
+            "neighbour_diesel": 1.758,
+            "diff": 0.151,
+            "cheaper": true,
+            "url": "https://www.fuel-prices.eu/Bulgaria/"
+        },
+        "cross_border_text": "Diesel is €0.15/L cheaper in Bulgaria (neighbouring country) than in Greece — €1.758 vs €1.909/L, EU weekly bulletin, week of 2026-12-07.",
+        "facts": {
+            "Week (price date)": "2026-12-07",
+            "Local currency": "EUR"
+        },
+        "links": [
+            {
+                "title": "Live per-station prices in Greece",
+                "url": "https://www.fuel-prices.eu/live/greece/"
+            },
+            {
+                "title": "Neighbour — weekly prices in Bulgaria",
+                "url": "https://www.fuel-prices.eu/Bulgaria/"
+            },
+            {
+                "title": "Compare two countries side by side",
+                "url": "https://www.fuel-prices.eu/cheapest/"
+            },
+            {
+                "title": "Cheapest stations near you",
+                "url": "https://www.fuel-prices.eu/near-me/"
+            }
+        ],
+        "source": {
+            "name": "European Commission Weekly Oil Bulletin",
+            "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+            "frequency": "weekly"
+        },
+        "licence": {
+            "aggregation": {
+                "name": "CC BY 4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+                "attribution": "fuel-prices.eu",
+                "attribution_url": "https://www.fuel-prices.eu/"
+            },
+            "source": {
+                "name": "European Commission Weekly Oil Bulletin",
+                "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+                "license_url": "https://commission.europa.eu/legal-notice_en"
+            }
+        },
+        "country": {
+            "code": "EL",
+            "name": "Greece"
+        },
+        "formats": {
+            "html": "https://www.fuel-prices.eu/Greece/",
+            "markdown": "https://www.fuel-prices.eu/Greece/?format=md",
+            "json": "https://www.fuel-prices.eu/Greece/?format=json"
+        },
+        "map": "https://www.fuel-prices.eu/ai/map.md",
+        "catalog": "https://www.fuel-prices.eu/ai/catalog.json",
+        "snapshot": "https://www.fuel-prices.eu/ai/snapshot.md",
+        "index": "https://www.fuel-prices.eu/llms.txt",
+        "freshness_badge": "EU Weekly Oil Bulletin (official weekly average, week of 2026-12-07)",
+        "verifiable_source_url": "https://www.fuel-prices.eu/Greece/",
+        "methodology_url": "https://www.fuel-prices.eu/sources/",
+        "interactive_calculator_url": "https://www.fuel-prices.eu/live/greece/",
+        "interactive_action_label": "Explore live station prices on the interactive map",
+        "generator": "fuel-prices.eu /_ai v2026-09-15"
+    },
+    "spatialCoverage": {
+        "@type": "Country",
+        "name": "Greece",
+        "identifier": "EL"
+    },
+    "temporalCoverage": "2026-12-07"
+}

@@ -1,0 +1,49 @@
+{
+ "TR": {
+  "hourly": 146.8,
+  "currency": "TRY",
+  "source": "https://www.csgb.gov.tr/",
+  "validFrom": "2026-01-01",
+  "note": "Brüt aylık 33.030 TL ÷ 225 saat"
+ },
+ "DE": {
+  "hourly": 13.9,
+  "currency": "EUR",
+  "source": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+  "validFrom": "2026-01-01"
+ },
+ "GB": {
+  "hourly": 12.71,
+  "currency": "GBP",
+  "source": "https://www.gov.uk/national-minimum-wage-rates",
+  "validFrom": "2026-04-01",
+  "note": "21 yaş ve üzeri"
+ },
+ "GR": {
+  "hourly": 6.19,
+  "currency": "EUR",
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Union_member_states_by_minimum_wage",
+  "validFrom": "2026-04-01",
+  "note": "Aylık 920 € × 14 maaş, yıllık 2.080 saate bölündü"
+ },
+ "BG": {
+  "hourly": 3.74,
+  "currency": "EUR",
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Union_member_states_by_minimum_wage",
+  "validFrom": "2026-01-01"
+ },
+ "US": {
+  "hourly": 7.25,
+  "currency": "USD",
+  "source": "https://www.dol.gov/agencies/whd/minimum-wage",
+  "validFrom": "2009-07-24",
+  "note": "Federal asgari ücret; birçok eyalette daha yüksek"
+ },
+ "GE": {
+  "hourly": null,
+  "currency": "GEL",
+  "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+  "validFrom": "1999-01-01",
+  "note": "Gürcistan'da özel sektör için fiilen uygulanan bir asgari ücret yok"
+ }
+}

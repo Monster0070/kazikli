@@ -1,0 +1,378 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": "https://www.fuel-prices.eu/live/uk/#dataset",
+    "name": "Live fuel prices in United Kingdom",
+    "url": "https://www.fuel-prices.eu/live/uk/",
+    "inLanguage": "en",
+    "description": "Live fuel prices in United Kingdom right now, across 7,964 stations: E10 1.479 GBP/L (mean 1.487, cheapest 1.337); Diesel 1.819 GBP/L (mean 1.820, cheapest 1.539); E5 1.679 GBP/L (mean 1.675, cheapest 1.372). Figures are the MEDIAN of current station prices (the mean is given next to it), in GBP, from 24,952 current station prices, last collected 2026-12-15T18:07:09+02:00. These are live per-station prices, not the weekly EU bulletin average.",
+    "datePublished": "2026-12-15T18:07:09+02:00",
+    "dateModified": "2026-12-15T18:07:09+02:00",
+    "creator": {
+        "@type": "Organization",
+        "name": "fuel-prices.eu",
+        "url": "https://www.fuel-prices.eu/"
+    },
+    "isAccessibleForFree": true,
+    "fp": {
+        "page_type": "live-market",
+        "language": {
+            "page": "en",
+            "response": "en",
+            "note": "The HTML page is served in \"page\". The scaffolding of this response (section titles, the generated sentences) is English. Fuel names, station names and addresses are VERBATIM from the national source, so they stay in that source's own language."
+        },
+        "data_nature": "live per-station prices collected from the official national source",
+        "updated": "2026-12-15T18:07:09+02:00",
+        "data_age_seconds": 28074,
+        "next_update_expected": "2026-12-16T11:22:00+02:00",
+        "stale": false,
+        "answer": "Live fuel prices in United Kingdom right now, across 7,964 stations: E10 1.479 GBP/L (mean 1.487, cheapest 1.337); Diesel 1.819 GBP/L (mean 1.820, cheapest 1.539); E5 1.679 GBP/L (mean 1.675, cheapest 1.372). Figures are the MEDIAN of current station prices (the mean is given next to it), in GBP, from 24,952 current station prices, last collected 2026-12-15T18:07:09+02:00. These are live per-station prices, not the weekly EU bulletin average.",
+        "cite_as": "According to fuel-prices.eu (15 Dec 2026), diesel in United Kingdom is 1.819 GBP/L (median of 7,711 current station prices; cheapest 1.539).",
+        "prices": [
+            {
+                "fuel": "E10",
+                "fuel_code": "E10",
+                "fuel_group": "petrol",
+                "octane": 95,
+                "median": 1.479,
+                "mean": 1.487,
+                "min": 1.337,
+                "max": 2.09,
+                "p01": 1.369,
+                "p99": 1.746,
+                "currency": "GBP",
+                "unit": "L",
+                "n": 7745,
+                "statistic": "mean of current station prices",
+                "value": 1.487
+            },
+            {
+                "fuel": "Diesel",
+                "fuel_code": "B7",
+                "fuel_group": "diesel",
+                "median": 1.819,
+                "mean": 1.82,
+                "min": 1.539,
+                "max": 2.5,
+                "p01": 1.649,
+                "p99": 1.999,
+                "currency": "GBP",
+                "unit": "L",
+                "n": 7711,
+                "statistic": "mean of current station prices",
+                "value": 1.82
+            },
+            {
+                "fuel": "E5",
+                "fuel_code": "E5",
+                "fuel_group": "petrol",
+                "octane": 95,
+                "median": 1.679,
+                "mean": 1.675,
+                "min": 1.372,
+                "max": 2.199,
+                "p01": 1.479,
+                "p99": 1.949,
+                "currency": "GBP",
+                "unit": "L",
+                "n": 5894,
+                "statistic": "mean of current station prices",
+                "value": 1.675
+            },
+            {
+                "fuel": "SP98",
+                "fuel_code": "E5",
+                "fuel_group": "petrol",
+                "octane": 98,
+                "median": 2.049,
+                "mean": 2.021,
+                "min": 1.615,
+                "max": 2.399,
+                "p01": 1.769,
+                "p99": 2.189,
+                "currency": "GBP",
+                "unit": "L",
+                "n": 3573,
+                "statistic": "mean of current station prices",
+                "value": 2.021
+            },
+            {
+                "fuel": "HVO",
+                "fuel_code": "HVO100",
+                "fuel_group": "diesel",
+                "median": 2.229,
+                "mean": 2.199,
+                "min": 1.869,
+                "max": 2.399,
+                "p01": 1.869,
+                "p99": 2.399,
+                "currency": "GBP",
+                "unit": "L",
+                "n": 29,
+                "statistic": "mean of current station prices",
+                "value": 2.199
+            }
+        ],
+        "table": {
+            "headers": [
+                "Fuel",
+                "Code",
+                "Median GBP",
+                "Mean GBP",
+                "Min",
+                "Max",
+                "Prices"
+            ],
+            "rows": [
+                [
+                    "E10",
+                    "E10",
+                    "1.479",
+                    "1.487",
+                    "1.337",
+                    "2.090",
+                    "7,745"
+                ],
+                [
+                    "Diesel",
+                    "B7",
+                    "1.819",
+                    "1.820",
+                    "1.539",
+                    "2.500",
+                    "7,711"
+                ],
+                [
+                    "E5",
+                    "E5",
+                    "1.679",
+                    "1.675",
+                    "1.372",
+                    "2.199",
+                    "5,894"
+                ]
+            ],
+            "teaser_note": "Showing top 3 of 5 rows. Full interactive table and map: https://www.fuel-prices.eu/live/uk/"
+        },
+        "trend": {
+            "as_of": "2026-12-14",
+            "history_since": "2025-09-15",
+            "kind": "live-daily",
+            "fuels": [
+                {
+                    "fuel": "SP98",
+                    "code": "sp98",
+                    "reference": 2.042,
+                    "w1": {
+                        "then": 2.072,
+                        "diff": -0.029,
+                        "pct": -1.4
+                    },
+                    "w4": {
+                        "then": 2.156,
+                        "diff": -0.114,
+                        "pct": -5.3
+                    },
+                    "y1": null
+                },
+                {
+                    "fuel": "E5",
+                    "code": "e5",
+                    "reference": 1.694,
+                    "w1": {
+                        "then": 1.726,
+                        "diff": -0.032,
+                        "pct": -1.9
+                    },
+                    "w4": {
+                        "then": 1.847,
+                        "diff": -0.153,
+                        "pct": -8.3
+                    },
+                    "y1": null
+                },
+                {
+                    "fuel": "Diesel",
+                    "code": "diesel",
+                    "reference": 1.839,
+                    "w1": {
+                        "then": 1.87,
+                        "diff": -0.031,
+                        "pct": -1.6
+                    },
+                    "w4": {
+                        "then": 1.952,
+                        "diff": -0.113,
+                        "pct": -5.8
+                    },
+                    "y1": null
+                },
+                {
+                    "fuel": "HVO",
+                    "code": "hvo",
+                    "reference": 2.182,
+                    "w1": {
+                        "then": 2.189,
+                        "diff": -0.007,
+                        "pct": -0.3
+                    },
+                    "w4": {
+                        "then": 2.221,
+                        "diff": -0.04,
+                        "pct": -1.8
+                    },
+                    "y1": null
+                },
+                {
+                    "fuel": "E10",
+                    "code": "e10",
+                    "reference": 1.504,
+                    "w1": {
+                        "then": 1.534,
+                        "diff": -0.03,
+                        "pct": -2
+                    },
+                    "w4": {
+                        "then": 1.652,
+                        "diff": -0.148,
+                        "pct": -9
+                    },
+                    "y1": null
+                }
+            ]
+        },
+        "places": {
+            "items": [
+                {
+                    "name": "London",
+                    "slug": "london",
+                    "stations": 154,
+                    "prices": 528,
+                    "cheapest": {
+                        "fuel": "Diesel",
+                        "fuel_code": "B7",
+                        "fuel_group": "diesel",
+                        "value": 1.759,
+                        "mean": 1.84,
+                        "currency": "GBP",
+                        "unit": "L",
+                        "n": 150
+                    },
+                    "url": "https://www.fuel-prices.eu/live/uk/london/",
+                    "url_md": "https://www.fuel-prices.eu/live/uk/london/?format=md",
+                    "url_json": "https://www.fuel-prices.eu/live/uk/london/?format=json"
+                },
+                {
+                    "name": "Birmingham",
+                    "slug": "birmingham",
+                    "stations": 104,
+                    "prices": 352,
+                    "cheapest": {
+                        "fuel": "Diesel",
+                        "fuel_code": "B7",
+                        "fuel_group": "diesel",
+                        "value": 1.739,
+                        "mean": 1.823,
+                        "currency": "GBP",
+                        "unit": "L",
+                        "n": 104
+                    },
+                    "url": "https://www.fuel-prices.eu/live/uk/birmingham/",
+                    "url_md": "https://www.fuel-prices.eu/live/uk/birmingham/?format=md",
+                    "url_json": "https://www.fuel-prices.eu/live/uk/birmingham/?format=json"
+                },
+                {
+                    "name": "Glasgow",
+                    "slug": "glasgow",
+                    "stations": 88,
+                    "prices": 304,
+                    "cheapest": {
+                        "fuel": "Diesel",
+                        "fuel_code": "B7",
+                        "fuel_group": "diesel",
+                        "value": 1.769,
+                        "mean": 1.827,
+                        "currency": "GBP",
+                        "unit": "L",
+                        "n": 88
+                    },
+                    "url": "https://www.fuel-prices.eu/live/uk/glasgow/",
+                    "url_md": "https://www.fuel-prices.eu/live/uk/glasgow/?format=md",
+                    "url_json": "https://www.fuel-prices.eu/live/uk/glasgow/?format=json"
+                }
+            ],
+            "shown": 20,
+            "total_with_pages": 974,
+            "ordered_by": "number of stations with a current price",
+            "price_column": "cheapest current station price in the locality, today"
+        },
+        "places_note": "Top 3 summary areas shown (of 20). Explore all areas on the interactive map: https://www.fuel-prices.eu/live/uk/",
+        "facts": {
+            "Stations": "7,964",
+            "Current prices": "24,952",
+            "Currency": "GBP",
+            "Collection frequency": "twice a day — Fuel Finder publishes a new file in the morning and in the mid-afternoon, UK time"
+        },
+        "links": [
+            {
+                "title": "Neighbour — weekly prices in Ireland",
+                "url": "https://www.fuel-prices.eu/Ireland/"
+            },
+            {
+                "title": "Neighbour — live prices in France",
+                "url": "https://www.fuel-prices.eu/live/france/"
+            },
+            {
+                "title": "Compare two countries side by side",
+                "url": "https://www.fuel-prices.eu/cheapest/"
+            },
+            {
+                "title": "Cheapest stations near you",
+                "url": "https://www.fuel-prices.eu/near-me/"
+            }
+        ],
+        "source": {
+            "name": "DESNZ Fuel Finder (OGL v3.0)",
+            "url": "https://www.gov.uk/government/collections/fuel-finder",
+            "frequency": "twice a day — Fuel Finder publishes a new file in the morning and in the mid-afternoon, UK time"
+        },
+        "licence": {
+            "aggregation": null,
+            "source": {
+                "name": "DESNZ Fuel Finder (OGL v3.0)",
+                "url": "https://www.gov.uk/government/collections/fuel-finder",
+                "license_url": null
+            },
+            "note": "Prices reported by Fuel Finder — retail fuel prices and forecourt data (Department for Energy Security and Net Zero (DESNZ); service operated by VE3 Global). No open licence is published for this source; fuel-prices.eu does not grant a licence for these data."
+        },
+        "country": {
+            "code": "GB",
+            "name": "United Kingdom"
+        },
+        "formats": {
+            "html": "https://www.fuel-prices.eu/live/uk/",
+            "markdown": "https://www.fuel-prices.eu/live/uk/?format=md",
+            "json": "https://www.fuel-prices.eu/live/uk/?format=json"
+        },
+        "map": "https://www.fuel-prices.eu/ai/map.md",
+        "catalog": "https://www.fuel-prices.eu/ai/catalog.json",
+        "snapshot": "https://www.fuel-prices.eu/ai/snapshot.md",
+        "index": "https://www.fuel-prices.eu/llms.txt",
+        "freshness_badge": "Live pump prices (official national feed, updated 2026-12-15T18:07:09+02:00)",
+        "verifiable_source_url": "https://www.fuel-prices.eu/live/uk/",
+        "methodology_url": "https://www.fuel-prices.eu/sources/",
+        "interactive_calculator_url": "https://www.fuel-prices.eu/live/uk/",
+        "interactive_action_label": "Explore live station prices on the interactive map and filter by fuel or brand",
+        "generator": "fuel-prices.eu /_ai v2026-09-15",
+        "teaser_mode": true,
+        "interactive_map_url": "https://www.fuel-prices.eu/live/uk/",
+        "canonical_url": "https://www.fuel-prices.eu/live/uk/",
+        "teaser_note": "Compact top-3 teaser summary. Open the interactive map for exact addresses, full station tables, and live filters: https://www.fuel-prices.eu/live/uk/"
+    },
+    "spatialCoverage": {
+        "@type": "Country",
+        "name": "United Kingdom",
+        "identifier": "GB"
+    },
+    "temporalCoverage": "2026-12-15"
+}

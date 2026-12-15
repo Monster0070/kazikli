@@ -1,0 +1,78 @@
+{
+ "benzin": {
+  "TR": {
+   "amount": 80.26,
+   "currency": "TRY",
+   "source": "https://fuel-prices.eu/live/turkey/osm-w-554699358-petrol-ofisi/",
+   "fetchedAt": "2026-09-14T00:00:00.000Z"
+  }
+ },
+ "ps5": {
+  "TR": {
+   "amount": 49000,
+   "currency": "TRY",
+   "source": "https://www.milligazete.com.tr/bim-ps5-kac-tl-kac-taksit-yapiyor-gta-6-dahil-mi-2-aralik-katalogundaki-oyun-konsolu",
+   "fetchedAt": "2026-12-02T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 599.99,
+   "currency": "USD",
+   "source": "https://consolecatalog.com/ps5/",
+   "fetchedAt": "2026-12-05T00:00:00.000Z"
+  },
+  "GB": {
+   "amount": 519.99,
+   "currency": "GBP",
+   "source": "https://technightdesk.com/prices/consoles/sony/ps5/",
+   "fetchedAt": "2026-12-03T00:00:00.000Z"
+  },
+  "DE": {
+   "amount": 599.99,
+   "currency": "EUR",
+   "source": "https://technightdesk.com/prices/consoles/sony/ps5/",
+   "fetchedAt": "2026-12-03T00:00:00.000Z"
+  }
+ },
+ "youtube": {
+  "TR": {
+   "amount": 119.99,
+   "currency": "TRY",
+   "source": "https://shiftdelete.net/youtube-premium-fiyati",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 15.99,
+   "currency": "USD",
+   "source": "https://www.teknoblog.com/youtube-premium-ne-kadar-oldu-abd-bireysel-plan-1599-dolara-cikti",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  }
+ },
+ "otomobil": {
+  "TR": {
+   "amount": 2762000,
+   "currency": "TRY",
+   "source": "https://www.webtekno.com/toyota-aralik-2026-fiyat-listesi-h229723.html",
+   "fetchedAt": "2026-12-01T00:00:00.000Z"
+  }
+ },
+ "sigara": {
+  "TR": {
+   "amount": 130,
+   "currency": "TRY",
+   "source": "https://www.antalyahurses.com/guncel-zamli-sigara-fiyatlari/530457",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "DE": {
+   "amount": 8.65,
+   "currency": "EUR",
+   "source": "https://cigprices.com/en/marque/marlboro",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 10.4,
+   "currency": "USD",
+   "source": "https://cigprices.com/en/pays/etats-unis/marlboro",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  }
+ }
+}

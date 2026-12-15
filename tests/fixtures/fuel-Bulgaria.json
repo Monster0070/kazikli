@@ -1,0 +1,212 @@
+{
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": "https://www.fuel-prices.eu/Bulgaria/#dataset",
+    "name": "Bulgaria fuel prices — Euro 95 and diesel, week of 2026-12-07",
+    "url": "https://www.fuel-prices.eu/Bulgaria/",
+    "inLanguage": "en",
+    "description": "In the week of 2026-12-07, the official average consumer price in Bulgaria was €1.427/L for Euro 95 petrol and €1.758/L for diesel. These are NATIONAL WEEKLY AVERAGES from the European Commission Weekly Oil Bulletin, published once a week — not live prices at an individual station.",
+    "datePublished": "2026-12-07T00:00:00+00:00",
+    "dateModified": "2026-12-07T00:00:00+00:00",
+    "creator": {
+        "@type": "Organization",
+        "name": "fuel-prices.eu",
+        "url": "https://www.fuel-prices.eu/"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "fp": {
+        "page_type": "country-weekly",
+        "language": {
+            "page": "en",
+            "response": "en",
+            "note": "The HTML page is served in \"page\". The scaffolding of this response (section titles, the generated sentences) is English. Fuel names, station names and addresses are VERBATIM from the national source, so they stay in that source's own language."
+        },
+        "data_nature": "official EU weekly average (European Commission Weekly Oil Bulletin) — a national average for the week, not a live station price",
+        "updated": "2026-12-07T00:00:00+00:00",
+        "data_age_seconds": 777287,
+        "next_update_expected": "2026-12-14T00:00:00+00:00",
+        "stale": false,
+        "answer": "In the week of 2026-12-07, the official average consumer price in Bulgaria was €1.427/L for Euro 95 petrol and €1.758/L for diesel. These are NATIONAL WEEKLY AVERAGES from the European Commission Weekly Oil Bulletin, published once a week — not live prices at an individual station.",
+        "cite_as": "According to fuel-prices.eu, the European Commission Weekly Oil Bulletin for the week of 2026-12-07 puts the average price in Bulgaria at €1.427/L for Euro 95 petrol and €1.758/L for diesel.",
+        "prices": [
+            {
+                "fuel": "Euro 95 (petrol)",
+                "fuel_code": "E5",
+                "fuel_group": "petrol",
+                "octane": 95,
+                "mean": 1.427,
+                "currency": "EUR",
+                "unit": "L",
+                "value": 1.427,
+                "basis": "national weekly average"
+            },
+            {
+                "fuel": "Diesel",
+                "fuel_code": "B7",
+                "fuel_group": "diesel",
+                "mean": 1.758,
+                "currency": "EUR",
+                "unit": "L",
+                "value": 1.758,
+                "basis": "national weekly average"
+            }
+        ],
+        "trend": {
+            "as_of": "2026-12-07",
+            "history_since": "2008-01-07",
+            "kind": "ec-weekly",
+            "fuels": [
+                {
+                    "fuel": "Euro 95 (petrol)",
+                    "code": "E5",
+                    "reference": 1.427,
+                    "w1": {
+                        "then": 1.59,
+                        "diff": -0.162,
+                        "pct": -10.2,
+                        "date": "2026-11-30"
+                    },
+                    "w4": {
+                        "then": 1.582,
+                        "diff": -0.155,
+                        "pct": -9.8,
+                        "date": "2026-11-09"
+                    },
+                    "w13": {
+                        "then": 1.59,
+                        "diff": -0.162,
+                        "pct": -10.2,
+                        "date": "2026-09-07"
+                    },
+                    "y1": {
+                        "then": 1.22,
+                        "diff": 0.207,
+                        "pct": 16.9,
+                        "date": "2025-12-08"
+                    },
+                    "big": {
+                        "then": 1.59,
+                        "diff": -0.162,
+                        "pct": -10.2,
+                        "date": "2026-12-07",
+                        "from_date": "2026-11-30"
+                    }
+                },
+                {
+                    "fuel": "Diesel",
+                    "code": "B7",
+                    "reference": 1.758,
+                    "w1": {
+                        "then": 1.816,
+                        "diff": -0.058,
+                        "pct": -3.2,
+                        "date": "2026-11-30"
+                    },
+                    "w4": {
+                        "then": 1.896,
+                        "diff": -0.139,
+                        "pct": -7.3,
+                        "date": "2026-11-09"
+                    },
+                    "w13": {
+                        "then": 1.816,
+                        "diff": -0.058,
+                        "pct": -3.2,
+                        "date": "2026-09-07"
+                    },
+                    "y1": {
+                        "then": 1.253,
+                        "diff": 0.504,
+                        "pct": 40.2,
+                        "date": "2025-12-08"
+                    },
+                    "big": {
+                        "then": 1.306,
+                        "diff": 0.131,
+                        "pct": 10,
+                        "date": "2026-03-16",
+                        "from_date": "2026-03-09"
+                    }
+                }
+            ]
+        },
+        "cross_border": {
+            "week": "2026-12-07",
+            "country": "Bulgaria",
+            "neighbour": "Romania",
+            "neighbour_code": "RO",
+            "self_diesel": 1.758,
+            "neighbour_diesel": 1.912,
+            "diff": -0.154,
+            "cheaper": false,
+            "url": "https://www.fuel-prices.eu/Romania/"
+        },
+        "cross_border_text": "Among its EU neighbours, the cheapest diesel is in Romania at €1.912/L, still €0.15/L above Bulgaria (€1.758/L) — EU weekly bulletin, week of 2026-12-07.",
+        "facts": {
+            "Week (price date)": "2026-12-07",
+            "Local currency": "EUR"
+        },
+        "links": [
+            {
+                "title": "Neighbour — live prices in Romania",
+                "url": "https://www.fuel-prices.eu/live/romania/"
+            },
+            {
+                "title": "Neighbour — live prices in Greece",
+                "url": "https://www.fuel-prices.eu/live/greece/"
+            },
+            {
+                "title": "Compare two countries side by side",
+                "url": "https://www.fuel-prices.eu/cheapest/"
+            },
+            {
+                "title": "Cheapest stations near you",
+                "url": "https://www.fuel-prices.eu/near-me/"
+            }
+        ],
+        "source": {
+            "name": "European Commission Weekly Oil Bulletin",
+            "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+            "frequency": "weekly"
+        },
+        "licence": {
+            "aggregation": {
+                "name": "CC BY 4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+                "attribution": "fuel-prices.eu",
+                "attribution_url": "https://www.fuel-prices.eu/"
+            },
+            "source": {
+                "name": "European Commission Weekly Oil Bulletin",
+                "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+                "license_url": "https://commission.europa.eu/legal-notice_en"
+            }
+        },
+        "country": {
+            "code": "BG",
+            "name": "Bulgaria"
+        },
+        "formats": {
+            "html": "https://www.fuel-prices.eu/Bulgaria/",
+            "markdown": "https://www.fuel-prices.eu/Bulgaria/?format=md",
+            "json": "https://www.fuel-prices.eu/Bulgaria/?format=json"
+        },
+        "map": "https://www.fuel-prices.eu/ai/map.md",
+        "catalog": "https://www.fuel-prices.eu/ai/catalog.json",
+        "snapshot": "https://www.fuel-prices.eu/ai/snapshot.md",
+        "index": "https://www.fuel-prices.eu/llms.txt",
+        "freshness_badge": "EU Weekly Oil Bulletin (official weekly average, week of 2026-12-07)",
+        "verifiable_source_url": "https://www.fuel-prices.eu/Bulgaria/",
+        "methodology_url": "https://www.fuel-prices.eu/sources/",
+        "interactive_calculator_url": "https://www.fuel-prices.eu/tolls/",
+        "interactive_action_label": "Check European highway vignettes and road tolls",
+        "generator": "fuel-prices.eu /_ai v2026-09-15"
+    },
+    "spatialCoverage": {
+        "@type": "Country",
+        "name": "Bulgaria",
+        "identifier": "BG"
+    },
+    "temporalCoverage": "2026-12-07"
+}

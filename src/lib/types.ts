@@ -29,6 +29,7 @@ export interface Rates {
 }
 
 export interface Wage {
-  hourlyNet: number; currency: Currency; source: string; validFrom: string; note?: string;
+  /** brüt saatlik asgari ücret; yoksa null */
+  hourly: number | null; currency: Currency; source: string; validFrom: string; note?: string;
 }
 export type Wages = Record<Country, Wage>;
