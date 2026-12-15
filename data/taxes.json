@@ -1,0 +1,484 @@
+{
+ "rules": {
+  "TR": {
+   "telefon": [
+    {
+     "key": "otv",
+     "label": "ÖTV",
+     "on": "running",
+     "source": "https://www.gib.gov.tr/ozel-tuketim-vergisi",
+     "validFrom": "2025-10-24",
+     "brackets": [
+      {
+       "upTo": 4500,
+       "rate": 0.25
+      },
+      {
+       "upTo": 9000,
+       "rate": 0.4
+      },
+      {
+       "upTo": null,
+       "rate": 0.5
+      }
+     ]
+    },
+    {
+     "key": "trt",
+     "label": "TRT bandrolü",
+     "rate": 0.12,
+     "on": "base",
+     "source": "https://vergihesaplayici.com/yazilar/trt-bandrolu-nedir/",
+     "validFrom": "2022-01-01"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gib.gov.tr/katma-deger-vergisi",
+     "validFrom": "2023-07-10"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gib.gov.tr/katma-deger-vergisi",
+     "validFrom": "2023-07-10"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "otv",
+     "label": "ÖTV",
+     "on": "running",
+     "source": "https://www.resmigazete.gov.tr/ (10115 sayılı Cumhurbaşkanı Kararı)",
+     "validFrom": "2025-07-24",
+     "note": "Motor hacmi 1600 cm³'ü geçmeyen benzinli otomobiller",
+     "brackets": [
+      {
+       "upTo": 850000,
+       "rate": 0.75
+      },
+      {
+       "upTo": 1100000,
+       "rate": 0.8
+      },
+      {
+       "upTo": 1650000,
+       "rate": 0.9
+      },
+      {
+       "upTo": null,
+       "rate": 1.0
+      }
+     ]
+    },
+    {
+     "key": "kdv",
+     "label": "KDV",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gib.gov.tr/katma-deger-vergisi",
+     "validFrom": "2023-07-10"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "otv-maktu",
+     "label": "ÖTV (maktu)",
+     "fixed": 23.7404,
+     "on": "running",
+     "source": "https://www.alomaliye.com/2026/07/03/otv-iii-sayili-liste-b-cetveli-oran-ve-tutarlarinda-degisiklik-ve-12-3-madde-muafiyeti-hakkinda-karar-no-11489/",
+     "validFrom": "2026-07-03"
+    },
+    {
+     "key": "otv-nispi",
+     "label": "ÖTV (nispi %42)",
+     "rate": 0.42,
+     "on": "inclusive",
+     "source": "https://www.alomaliye.com/2026/07/03/otv-iii-sayili-liste-b-cetveli-oran-ve-tutarlarinda-degisiklik-ve-12-3-madde-muafiyeti-hakkinda-karar-no-11489/",
+     "validFrom": "2026-07-03"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gib.gov.tr/katma-deger-vergisi",
+     "validFrom": "2023-07-10"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "ÖTV",
+     "fixed": 14.8277,
+     "on": "running",
+     "source": "https://www.resmigazete.gov.tr/ (11822 sayılı Cumhurbaşkanı Kararı, 1.10.2026 tarihli 33387 sayılı RG)",
+     "validFrom": "2026-12-01"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gib.gov.tr/katma-deger-vergisi",
+     "validFrom": "2023-07-10"
+    }
+   ]
+  },
+  "DE": {
+   "telefon": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.19,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.19,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.19,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.19,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "Energiesteuer",
+     "fixed": 0.6545,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/energiestg/__2.html",
+     "validFrom": "2003-01-01"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.19,
+     "on": "running",
+     "source": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+     "validFrom": "2007-01-01"
+    }
+   ]
+  },
+  "GB": {
+   "telefon": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+     "validFrom": "2011-01-04"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+     "validFrom": "2011-01-04"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+     "validFrom": "2011-01-04"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+     "validFrom": "2011-01-04"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "Fuel Duty",
+     "fixed": 0.5295,
+     "on": "running",
+     "source": "https://www.gov.uk/tax-on-shopping/fuel-duty",
+     "validFrom": "2022-03-23"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services",
+     "validFrom": "2011-01-04"
+    }
+   ]
+  },
+  "GR": {
+   "telefon": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.24,
+     "on": "running",
+     "source": "https://www.aade.gr/",
+     "validFrom": "2016-06-01"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.24,
+     "on": "running",
+     "source": "https://www.aade.gr/",
+     "validFrom": "2016-06-01"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.24,
+     "on": "running",
+     "source": "https://www.aade.gr/",
+     "validFrom": "2016-06-01"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.24,
+     "on": "running",
+     "source": "https://www.aade.gr/",
+     "validFrom": "2016-06-01"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "Özel tüketim vergisi",
+     "fixed": 0.7,
+     "on": "running",
+     "source": "https://taxation-customs.ec.europa.eu/taxation/excise-taxes/excise-duties-energy_en",
+     "validFrom": "2016-01-01"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.24,
+     "on": "running",
+     "source": "https://www.aade.gr/",
+     "validFrom": "2016-06-01"
+    }
+   ]
+  },
+  "BG": {
+   "telefon": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://nap.bg/",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://nap.bg/",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://nap.bg/",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://nap.bg/",
+     "validFrom": "2007-01-01"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "Özel tüketim vergisi",
+     "fixed": 0.363,
+     "on": "running",
+     "source": "https://taxation-customs.ec.europa.eu/taxation/excise-taxes/excise-duties-energy_en",
+     "validFrom": "2026-01-01"
+    },
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.2,
+     "on": "running",
+     "source": "https://nap.bg/",
+     "validFrom": "2007-01-01"
+    }
+   ]
+  },
+  "GE": {
+   "telefon": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.18,
+     "on": "running",
+     "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+     "validFrom": "2026-01-01"
+    }
+   ],
+   "konsol": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.18,
+     "on": "running",
+     "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+     "validFrom": "2026-01-01"
+    }
+   ],
+   "otomobil": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.18,
+     "on": "running",
+     "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+     "validFrom": "2026-01-01"
+    }
+   ],
+   "sigara": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.18,
+     "on": "running",
+     "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+     "validFrom": "2026-01-01"
+    }
+   ],
+   "akaryakit": [
+    {
+     "key": "kdv",
+     "label": "KDV (VAT)",
+     "rate": 0.18,
+     "on": "running",
+     "source": "https://taxsummaries.pwc.com/georgia/corporate/other-taxes",
+     "validFrom": "2026-01-01"
+    }
+   ]
+  },
+  "US": {
+   "telefon": [],
+   "konsol": [],
+   "otomobil": [],
+   "sigara": [],
+   "akaryakit": [
+    {
+     "key": "otv",
+     "label": "Federal yakıt vergisi",
+     "fixed": 0.0486,
+     "on": "running",
+     "source": "https://www.irs.gov/irm/part4/irm_04-024-004",
+     "validFrom": "1993-10-01",
+     "note": "18,4 ¢/galon; eyalet vergileri hariç"
+    }
+   ]
+  }
+ },
+ "notes": {
+  "US": {
+   "telefon": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
+   "konsol": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
+   "otomobil": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "akaryakit": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir."
+  },
+  "TR": {
+   "telefon": "Gümrük vergisi, ek mali yükümlülük ve Kültür Bakanlığı payı ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "konsol": "Oyun konsollarına uygulanan ÖTV ve gümrük ayrıştırılmadı; vergisiz fiyatın içinde kalır."
+  },
+  "DE": {
+   "akaryakit": "CO₂ fiyatı (BEHG) ayrıştırılmadı.",
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "otomobil": "Tescil ve kayıt vergileri ayrıştırılmadı.",
+   "telefon": "Telefona ek vergi uygulanmaz."
+  },
+  "GE": {
+   "akaryakit": "Akaryakıt özel tüketim vergisi (yaklaşık 0,37 GEL/L) resmi kaynaktan doğrulanamadığı için ayrıştırılmadı.",
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "otomobil": "Tescil ve kayıt vergileri ayrıştırılmadı.",
+   "telefon": "Telefona ek vergi uygulanmaz."
+  },
+  "GB": {
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "otomobil": "Tescil ve kayıt vergileri ayrıştırılmadı.",
+   "telefon": "Telefona ek vergi uygulanmaz."
+  },
+  "GR": {
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "otomobil": "Tescil ve kayıt vergileri ayrıştırılmadı.",
+   "telefon": "Telefona ek vergi uygulanmaz."
+  },
+  "BG": {
+   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "otomobil": "Tescil ve kayıt vergileri ayrıştırılmadı.",
+   "telefon": "Telefona ek vergi uygulanmaz."
+  }
+ }
+}
