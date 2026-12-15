@@ -1,6 +1,6 @@
 [
-  { "id": "iphone", "name": "iPhone 17 (256 GB)", "category": "telefon", "kind": "tax", "unit": "adet" },
-  { "id": "galaxy-s", "name": "Samsung Galaxy S25 (256 GB)", "category": "telefon", "kind": "tax", "unit": "adet" },
+  { "id": "iphone", "name": "iPhone 17 (en düşük kapasite)", "category": "telefon", "kind": "tax", "unit": "adet" },
+  { "id": "galaxy-s", "name": "Samsung Galaxy S26 (en düşük kapasite)", "category": "telefon", "kind": "tax", "unit": "adet" },
   { "id": "ps5", "name": "PlayStation 5", "category": "konsol", "kind": "tax", "unit": "adet" },
   { "id": "otomobil", "name": "Toyota Corolla Sedan 1.5 (giriş paketi)", "category": "otomobil", "kind": "tax", "unit": "adet" },
   { "id": "sigara", "name": "Marlboro Red (20'li paket)", "category": "sigara", "kind": "tax", "unit": "paket" },

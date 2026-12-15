@@ -1,0 +1,46 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import * as apple from '../scripts/fetchers/apple';
+import * as samsung from '../scripts/fetchers/samsung';
+import * as spotify from '../scripts/fetchers/spotify';
+import * as netflix from '../scripts/fetchers/netflix';
+import * as bigmac from '../scripts/fetchers/bigmac';
+import { parseRates } from '../scripts/fetchers/rates';
+
+const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
+
+describe('fetcher parsers (fixtures saved 2026-12-16)', () => {
+  it('apple: lowest capacity price', () => {
+    expect(apple.parse(fx('apple-tr.html'))).toEqual({ amount: 99999, currency: 'TRY' });
+    expect(apple.parse(fx('apple-de.html'))).toEqual({ amount: 1099, currency: 'EUR' });
+    expect(apple.parse(fx('apple-uk.html'))!.amount).toBe(899);
+    expect(apple.parse('<html></html>')).toBeNull();
+  });
+  it('samsung: lowest price of base S26 model', () => {
+    expect(samsung.parse(fx('samsung-tr.html'), 'TR')!.amount).toBe(86999);
+    expect(samsung.parse(fx('samsung-de.html'), 'DE')!.amount).toBe(1099);
+    expect(samsung.parse('', 'DE')).toBeNull();
+  });
+  it('spotify: individual price after trial, page currency', () => {
+    expect(spotify.parse(fx('spotify-tr.html'), 'TR')).toEqual({ amount: 115, currency: 'TRY' });
+    expect(spotify.parse(fx('spotify-us.html'), 'US')).toEqual({ amount: 12.99, currency: 'USD' });
+    expect(spotify.parse(fx('spotify-ge.html'), 'GE')).toEqual({ amount: 5.49, currency: 'USD' });
+    expect(spotify.parse(fx('spotify-bg.html'), 'BG')).toEqual({ amount: 5.62, currency: 'EUR' });
+  });
+  it('netflix: Standard (ad-free) with currency from the Pricing header', () => {
+    expect(netflix.parse(fx('netflix-tr.html'))).toEqual({ amount: 389.99, currency: 'TRY' });
+    expect(netflix.parse(fx('netflix-de.html'))).toEqual({ amount: 15.99, currency: 'EUR' });
+    expect(netflix.parse(fx('netflix-us.html'))).toEqual({ amount: 19.99, currency: 'USD' });
+  });
+  it('bigmac: latest row per country, euro area for DE, none for GE', () => {
+    expect(bigmac.parse(fx('bigmac.csv'), 'TR')).toEqual({ amount: 325, currency: 'TRY', date: '2026-07-01' });
+    expect(bigmac.parse(fx('bigmac.csv'), 'DE')!.amount).toBe(6.19);
+    expect(bigmac.parse(fx('bigmac.csv'), 'GE')).toBeNull();
+  });
+  it('rates: inverts TRY-based API rates', () => {
+    const r = parseRates(fx('rates.json'));
+    expect(r.perUnit.EUR).toBeCloseTo(1 / 0.018168, 3);
+    expect(r.perUnit.GEL).toBeCloseTo(1 / 0.050544, 3);
+    expect(r.date).toBe('2026-12-15');
+  });
+});
