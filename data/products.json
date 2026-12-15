@@ -1,0 +1,14 @@
+[
+  { "id": "iphone", "name": "iPhone 17 (256 GB)", "category": "telefon", "kind": "tax", "unit": "adet" },
+  { "id": "galaxy-s", "name": "Samsung Galaxy S25 (256 GB)", "category": "telefon", "kind": "tax", "unit": "adet" },
+  { "id": "ps5", "name": "PlayStation 5", "category": "konsol", "kind": "tax", "unit": "adet" },
+  { "id": "otomobil", "name": "Toyota Corolla Sedan 1.5 (giriş paketi)", "category": "otomobil", "kind": "tax", "unit": "adet" },
+  { "id": "sigara", "name": "Marlboro Red (20'li paket)", "category": "sigara", "kind": "tax", "unit": "paket" },
+  { "id": "benzin", "name": "Benzin (95 oktan)", "category": "akaryakit", "kind": "tax", "unit": "litre" },
+  { "id": "bigmac", "name": "Big Mac", "category": "yemek", "kind": "income", "unit": "adet" },
+  { "id": "netflix", "name": "Netflix Standart", "category": "abonelik", "kind": "income", "unit": "ay" },
+  { "id": "spotify", "name": "Spotify Premium Bireysel", "category": "abonelik", "kind": "income", "unit": "ay" },
+  { "id": "youtube", "name": "YouTube Premium Bireysel", "category": "abonelik", "kind": "income", "unit": "ay" },
+  { "id": "ekmek", "name": "Ekmek", "category": "gida", "kind": "income", "unit": "500 g" },
+  { "id": "kira", "name": "Kira (şehir merkezi, 1+1)", "category": "konut", "kind": "income", "unit": "ay" }
+]
