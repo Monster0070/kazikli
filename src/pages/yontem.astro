@@ -56,7 +56,7 @@ const fmtLayer = (l: any) => l.brackets
     <p>Şu ürünler için en az iki ülkeden kaynaklı veri bulunamadı, bu yüzden henüz gösterilmiyor: {hidden.map(p => p.name).join(', ')}.</p>
   </>}
   <h2>Görseller</h2>
-  <p>Ürün fotoğrafları Wikimedia Commons'tan serbest lisansla alınmıştır. Fotoğrafı olmayan ürünlerde marka logosu yerine sade ikonlar kullanılır. Fotoğraflar ürünün fiyatı verilen sürümü ya da rengi olmayabilir.</p>
+  <p>Markalı ürünlerde üreticinin resmi sitesindeki tanıtım görseli kullanılır; görsellerin hakları üreticilere aittir ve yalnızca ürünü tanıtmak için gösterilir. Big Mac fotoğrafı Wikimedia Commons'tan serbest lisanslıdır. Markasız ürünlerde (benzin, ekmek, kira) ikon kullanılır. Sigarada, tütün ürünlerinin reklamını yasaklayan mevzuat nedeniyle marka görseli gösterilmez.</p>
   <ul>{Object.entries(images).map(([id, c]) => <li>{d.products.find(p => p.id === id)?.name}: {c.author} · <a href={c.source}>kaynak</a> · {c.license}</li>)}</ul>
   <h2>Sınırlamalar</h2>
   <ul>

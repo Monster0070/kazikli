@@ -9,10 +9,10 @@ import { money, pct } from '../lib/format';
 const d = loadAll();
 const now = new Date();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const views = visibleProducts(d).map(p => productView(d, p.id, now));
+const ORDER = ['telefon', 'konsol', 'otomobil', 'akaryakit', 'sigara', 'abonelik', 'yemek', 'gida', 'konut'];
+const views = visibleProducts(d).map(p => productView(d, p.id, now))
+  .sort((a, b) => ORDER.indexOf(a.product.category) - ORDER.indexOf(b.product.category));
 const CAT: Record<string, string> = { telefon: 'Elektronik', konsol: 'Elektronik', otomobil: 'Otomobil', sigara: 'Tütün', akaryakit: 'Akaryakıt', yemek: 'Yemek', abonelik: 'Dijital abonelikler', gida: 'Gıda', konut: 'Konut' };
-const groups = new Map<string, typeof views>();
-for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.set(g, [...(groups.get(g) ?? []), v]); }
 const others = COUNTRIES.filter(c => c !== 'TR');
 /** Kartın ülke filtresi için: her ülkeye göre Türkiye farkı (metin). */
 const diffs = (v: (typeof views)[number]) => {
@@ -32,16 +32,13 @@ const diffs = (v: (typeof views)[number]) => {
       {others.map(c => <option value={c}>{COUNTRY_NAME[c]}</option>)}
     </select>
   </label>
-  {[...groups].map(([g, vs]) => (
-    <section>
-      <h2>{g}</h2>
-      <div class="grid">
-        {vs.map(v => {
+  <div class="grid">
+        {views.map(v => {
           const tr = v.rows[0];
           return (
             <a class="card" href={`${base}/urun/${v.product.id}/`} data-diffs={JSON.stringify(diffs(v))}>
               <ProductImage id={v.product.id} category={v.product.category} name={v.product.name} />
-              <span class="kind">{v.product.kind === 'tax' ? 'Vergi farkı' : 'Gelir farkı'}</span>
+              <span class="kind">{CAT[v.product.category] ?? 'Diğer'} · {v.product.kind === 'tax' ? 'vergi farkı' : 'gelir farkı'}</span>
               <strong>{v.product.name}</strong>
               <span class="tr mono">{tr.local ? money(tr.local.amount, tr.local.currency) : 'Türkiye: veri yok'}</span>
               {v.rows.some(r => r.stale) && <span class="badge">bazı fiyatlar eski</span>}
@@ -57,9 +54,7 @@ const diffs = (v: (typeof views)[number]) => {
             </a>
           );
         })}
-      </div>
-    </section>
-  ))}
+  </div>
 </Base>
 <script is:inline define:vars={{ names: COUNTRY_NAME }}>
   const sel = document.getElementById('ulke');
@@ -81,7 +76,7 @@ const diffs = (v: (typeof views)[number]) => {
   .filter select { font:inherit; padding:6px 10px; border:1px solid var(--ink); background:var(--card); border-radius:3px; }
   .count { font-size:12px; }
   em { font-style:italic; color:var(--tr); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; margin-top:28px; }
   .card { overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:transform .12s, box-shadow .12s; }
   .card:hover { transform:translateY(-2px); box-shadow:4px 4px 0 var(--ink); border-color:var(--ink); }
   .kind { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }

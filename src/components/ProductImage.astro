@@ -18,7 +18,7 @@ const icon = ICON[category] ?? ICON.abonelik;
 ---
 <figure class:list={['pimg', size]}>
   {img
-    ? <img src={`${base}/${img.file}`} alt={name} loading="lazy" decoding="async" class:list={[img.fit]} />
+    ? <img src={`${base}/${img.file}`} alt={name} loading="lazy" decoding="async" class:list={[img.fit === 'contain' && 'contain']} />
     : <svg viewBox="0 0 72 72" role="img" aria-label={name} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" set:html={icon} />}
 </figure>
 <style>

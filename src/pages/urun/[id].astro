@@ -45,7 +45,7 @@ if (product.kind === 'tax' && tr.breakdown && tr.local) {
 const maxHours = Math.max(...priced.map(r => r.hours ?? 0));
 const notes = priced.filter(r => r.taxNote);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const credit = (images as Record<string, { author: string; source: string; license: string; licenseUrl?: string }>)[product.id];
+const credit = (images as Record<string, { author: string; source: string; license: string; licenseUrl?: string; official?: boolean }>)[product.id];
 ---
 <Base title={`${product.name} · Kazıklı`} description={why || `${product.name} fiyatının Türkiye ile diğer ülkelerde karşılaştırması.`}>
   <p class="muted"><a href={`${base}/`}>← Tüm ürünler</a></p>
@@ -55,7 +55,9 @@ const credit = (images as Record<string, { author: string; source: string; licen
       <h1>{product.name}</h1>
       <p class="muted">Birim: {product.unit} · Kur tarihi: {date(d.rates.date)} ({host(d.rates.source)})</p>
       {product.note && <p class="note">{product.note}</p>}
-      {credit && <p class="credit">Fotoğraf: {credit.author} · <a href={credit.source}>Wikimedia Commons</a> · {credit.licenseUrl ? <a href={credit.licenseUrl}>{credit.license}</a> : credit.license}</p>}
+      {credit && (credit.official
+        ? <p class="credit">Görsel: {credit.author} · <a href={credit.source} rel="nofollow noopener">resmi site</a></p>
+        : <p class="credit">Fotoğraf: {credit.author} · <a href={credit.source}>Wikimedia Commons</a> · {credit.licenseUrl ? <a href={credit.licenseUrl}>{credit.license}</a> : credit.license}</p>)}
     </div>
   </div>
 

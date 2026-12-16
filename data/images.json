@@ -1,24 +1,29 @@
 {
  "iphone": {
   "file": "img/iphone.jpg",
-  "author": "Ahmad Ali Karim",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Black_iPhone_17.jpg"
+  "author": "© Apple Inc.",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://www.apple.com/iphone-17/",
+  "official": true,
+  "fit": "contain"
  },
  "galaxy-s": {
   "file": "img/galaxy-s.jpg",
-  "author": "Kyu3a",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg"
+  "author": "© Samsung Electronics",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://www.samsung.com/tr/smartphones/galaxy-s26/",
+  "official": true,
+  "fit": "cover"
  },
  "ps5": {
-  "file": "img/ps5.png",
-  "author": "Osh33m (fotoğraf), Soberian (düzenleme)",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png",
+  "file": "img/ps5.jpg",
+  "author": "© Sony Interactive Entertainment",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://www.playstation.com/tr-tr/ps5/ps5-digital-edition/",
+  "official": true,
   "fit": "contain"
  },
  "bigmac": {
@@ -27,5 +32,41 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger.jpg"
+ },
+ "otomobil": {
+  "file": "img/otomobil.jpg",
+  "author": "© Toyota",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://www.toyota.com/corolla/",
+  "official": true,
+  "fit": "contain"
+ },
+ "netflix": {
+  "file": "img/netflix.jpg",
+  "author": "© Netflix",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://about.netflix.com/",
+  "official": true,
+  "fit": "cover"
+ },
+ "spotify": {
+  "file": "img/spotify.jpg",
+  "author": "© Spotify",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://newsroom.spotify.com/",
+  "official": true,
+  "fit": "cover"
+ },
+ "youtube": {
+  "file": "img/youtube.jpg",
+  "author": "© Google / YouTube",
+  "license": "Resmi ürün görseli",
+  "licenseUrl": "",
+  "source": "https://www.youtube.com/premium",
+  "official": true,
+  "fit": "cover"
  }
 }
