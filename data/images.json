@@ -1,0 +1,31 @@
+{
+ "iphone": {
+  "file": "img/iphone.jpg",
+  "author": "Ahmad Ali Karim",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_iPhone_17.jpg"
+ },
+ "galaxy-s": {
+  "file": "img/galaxy-s.jpg",
+  "author": "Kyu3a",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg"
+ },
+ "ps5": {
+  "file": "img/ps5.png",
+  "author": "Osh33m (fotoğraf), Soberian (düzenleme)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png",
+  "fit": "contain"
+ },
+ "bigmac": {
+  "file": "img/bigmac.jpg",
+  "author": "Evan-Amos",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger.jpg"
+ }
+}

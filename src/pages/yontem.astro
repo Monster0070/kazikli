@@ -4,6 +4,7 @@ import { loadAll } from '../lib/data';
 import { COUNTRIES, COUNTRY_NAME } from '../lib/types';
 import { visibleProducts } from '../lib/view';
 import { money, human, host } from '../lib/format';
+import images from '../../data/images.json';
 const d = loadAll();
 const hidden = d.products.filter(p => !visibleProducts(d).includes(p));
 const sources = new Map<string, Set<string>>();
@@ -33,6 +34,9 @@ for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {}))
     <h2>Hazırlanıyor</h2>
     <p>Şu ürünler için en az iki ülkeden kaynaklı veri bulunamadı, bu yüzden henüz gösterilmiyor: {hidden.map(p => p.name).join(', ')}.</p>
   </>}
+  <h2>Görseller</h2>
+  <p>Ürün fotoğrafları Wikimedia Commons'tan serbest lisansla alınmıştır. Fotoğrafı olmayan ürünlerde marka logosu yerine sade ikonlar kullanılır. Fotoğraflar ürünün fiyatı verilen sürümü ya da rengi olmayabilir.</p>
+  <ul>{Object.entries(images).map(([id, c]) => <li>{d.products.find(p => p.id === id)?.name}: {c.author} · <a href={c.source}>kaynak</a> · {c.license}</li>)}</ul>
   <h2>Sınırlamalar</h2>
   <ul>
     <li>ABD fiyatlarına satış vergisi dahil değildir. Vergi eyalete göre değişir.</li>

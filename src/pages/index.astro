@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProductImage from '../components/ProductImage.astro';
 import { loadAll } from '../lib/data';
 import { productView, visibleProducts } from '../lib/view';
 import { COUNTRY_NAME } from '../lib/types';
@@ -24,6 +25,7 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
           const tr = v.rows[0];
           return (
             <a class="card" href={`${base}/urun/${v.product.id}/`}>
+              <ProductImage id={v.product.id} category={v.product.category} name={v.product.name} />
               <span class="kind">{v.product.kind === 'tax' ? 'Vergi farkı' : 'Gelir farkı'}</span>
               <strong>{v.product.name}</strong>
               <span class="tr mono">{tr.local ? money(tr.local.amount, tr.local.currency) : 'Türkiye: veri yok'}</span>
@@ -44,7 +46,7 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
 <style>
   em { font-style:italic; color:var(--tr); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
-  .card { display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:transform .12s, box-shadow .12s; }
+  .card { overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:transform .12s, box-shadow .12s; }
   .card:hover { transform:translateY(-2px); box-shadow:4px 4px 0 var(--ink); border-color:var(--ink); }
   .kind { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
   strong { font:600 19px var(--serif); }
