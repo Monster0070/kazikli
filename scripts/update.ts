@@ -26,7 +26,7 @@ export async function runUpdate(deps: {
   const results = await pool(jobs, LIMIT);
   const { table, log } = merge(deps.prev, results);
   let rates = deps.prevRates;
-  try { rates = await deps.fetchRates(); } catch (err) { log.push(`kur: hata, eski kur korundu (${(err as Error).message})`); }
+  try { const n = await deps.fetchRates(); rates = { ...n, perUnit: { ...deps.prevRates.perUnit, ...n.perUnit } }; } catch (err) { log.push(`kur: hata, eski kur korundu (${(err as Error).message})`); }
   log.push(`${results.filter(r => r.entry).length}/${results.length} fiyat çekildi`);
   return { prices: table, rates, log };
 }

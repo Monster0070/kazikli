@@ -1,4 +1,4 @@
-# Fiyat Farkı
+# kazıklı.io
 
 Türkiye ile Almanya, ABD, Birleşik Krallık, Yunanistan, Bulgaristan ve Gürcistan arasındaki fiyat farklarını ve nedenlerini gösteren statik site.
 

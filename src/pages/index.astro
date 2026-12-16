@@ -14,7 +14,7 @@ const CAT: Record<string, string> = { telefon: 'Elektronik', konsol: 'Elektronik
 const groups = new Map<string, typeof views>();
 for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.set(g, [...(groups.get(g) ?? []), v]); }
 ---
-<Base title="Fiyat Farkı · Türkiye ve dünya fiyatları">
+<Base title="Kazıklı · Türkiye neden bu kadar pahalı?">
   <h1>Türkiye'de neden <em>bu fiyat</em>?</h1>
   <p class="lede">Aynı ürünün Türkiye'deki fiyatını 6 ülkeyle karşılaştırıyoruz. Farkın ne kadarının vergiden, ne kadarının kurdan ve gelirden geldiğini gösteriyoruz.</p>
   {[...groups].map(([g, vs]) => (
@@ -29,6 +29,7 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
               <span class="kind">{v.product.kind === 'tax' ? 'Vergi farkı' : 'Gelir farkı'}</span>
               <strong>{v.product.name}</strong>
               <span class="tr mono">{tr.local ? money(tr.local.amount, tr.local.currency) : 'Türkiye: veri yok'}</span>
+              {v.rows.some(r => r.stale) && <span class="badge">bazı fiyatlar eski</span>}
               {v.trDiffPercent != null && v.cheapest && (
                 <span class={v.trDiffPercent > 0 ? 'diff up' : 'diff down'}>
                   {v.cheapest.country === 'TR'
@@ -52,5 +53,6 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
   strong { font:600 19px var(--serif); }
   .tr { font-size:22px; }
   .diff { font-size:14px; font-weight:500; }
+  .badge { align-self:flex-start; }
   .up { color:var(--tr); } .down { color:var(--ok); }
 </style>

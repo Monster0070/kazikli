@@ -27,7 +27,7 @@ if (product.kind === 'tax' && tr.breakdown && tr.local) {
   const big = [...tr.breakdown.slices.slice(1)].sort((a, b) => b.amount - a.amount)[0];
   const low = others.filter(r => (r.breakdown?.slices.length ?? 0) > 1 && !r.taxIncomplete).sort((a, b) => taxShare(a)! - taxShare(b)!)[0];
   why = `Türkiye'de ödenen fiyatın içindeki vergi payı: ${tr.taxIncomplete ? 'en az ' : ''}%${num(taxShare(tr)!, 0)}.`
-    + (big ? ` En büyük kalem ${big.label} (${money(big.amount, tr.local.currency)}).` : '')
+    + (big ? ` En büyük kalem ${big.label}: ${money(big.amount, tr.local.currency)}.` : '')
     + (low ? ` Karşılaştırma için ${COUNTRY_LOC[low.country]} bu oran %${num(taxShare(low)!, 0)}.` : '');
 } else if (product.kind === 'income' && tr.hours != null) {
   const fewest = others.filter(r => r.hours != null).sort((a, b) => a.hours! - b.hours!)[0];
@@ -40,7 +40,7 @@ const notes = priced.filter(r => r.taxNote);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const credit = (images as Record<string, { author: string; source: string; license: string; licenseUrl?: string }>)[product.id];
 ---
-<Base title={`${product.name} · Fiyat Farkı`}>
+<Base title={`${product.name} · Kazıklı`}>
   <p class="muted"><a href={`${base}/`}>← Tüm ürünler</a></p>
   <div class="head">
     <ProductImage id={product.id} category={product.category} name={product.name} size="hero" />
@@ -85,7 +85,7 @@ const credit = (images as Record<string, { author: string; source: string; licen
             <span class="label">{COUNTRY_NAME[r.country]}</span>
             {r.hours != null
               ? <div class="bar" style={`width:${(r.hours / maxHours) * 100}%`}><span style="flex:1;background:var(--ink)"></span></div>
-              : <span class="muted small">asgari ücret yok</span>}
+              : <span class="muted small">{d.wages[r.country]?.hourly == null ? 'asgari ücret yok' : 'kur yok'}</span>}
             <span class="val mono">{r.hours != null ? `${num(r.hours)} sa` : ''}</span>
           </div>
         ))}

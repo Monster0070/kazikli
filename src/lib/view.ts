@@ -19,7 +19,10 @@ export function productView(d: Data, id: string, now: Date) {
     if (!local) return r;
     if (product.kind === 'tax') {
       const layers = d.taxes.rules[country]?.[product.category];
-      if (layers) r.breakdown = breakdown(local.amount, layers);
+      if (layers) {
+        const b = breakdown(local.amount, layers);
+        if (b.base >= 0) r.breakdown = b; // maktu vergi fiyatı aşıyorsa veri tutarsız: döküm gösterme
+      }
       r.taxNote = d.taxes.notes[country]?.[product.category];
       r.taxIncomplete = !!r.taxNote && /ayrıştırılmadı/.test(r.taxNote);
     } else {

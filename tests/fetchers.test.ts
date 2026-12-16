@@ -56,3 +56,13 @@ describe('fuel (fuel-prices.eu, CC BY 4.0)', () => {
   });
   it('missing price → null', () => expect(fuel.parse('{"fp":{"prices":[]}}', 'DE')).toBeNull());
 });
+
+it('bigmac CSV is downloaded once per run for all countries', async () => {
+  const http = await import('../scripts/lib/http');
+  const { vi } = await import('vitest');
+  const spy = vi.spyOn(http, 'get').mockResolvedValue(fx('bigmac.csv'));
+  const { fetcher } = await import('../scripts/fetchers/bigmac');
+  await Promise.all(fetcher.countries.map(c => fetcher.fetch(c)));
+  expect(spy).toHaveBeenCalledTimes(1);
+  spy.mockRestore();
+});

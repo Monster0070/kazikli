@@ -1,5 +1,5 @@
 ---
-const { title, description = 'Türkiye ile diğer ülkelerdeki fiyat farkları ve nedenleri.' } = Astro.props;
+const { title, description = 'Türkiye\'de aynı ürün neden daha pahalı? Fiyat farkları, vergiler ve asgari ücretle kaç saat çalışmak gerektiği.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -9,12 +9,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" />
 </head>
 <body>
   <header class="top">
-    <a class="logo" href={`${base}/`}>Fiyat<span>Farkı</span></a>
+    <a class="logo" href={`${base}/`}>kazıklı<span>.io</span></a>
     <nav><a href={`${base}/`}>Ürünler</a><a href={`${base}/yontem/`}>Yöntem</a></nav>
   </header>
   <main><slot /></main>
@@ -30,7 +34,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   main { max-width:1080px; margin:0 auto; padding:24px 20px 64px; }
   .top { max-width:1080px; margin:0 auto; padding:20px; display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--ink); }
   .logo { font:800 26px var(--serif); text-decoration:none; letter-spacing:-.5px; }
-  .logo span { color:var(--tr); }
+  .logo span { color:var(--muted); font-weight:600; }
+  .logo { color:var(--tr); }
   nav a { margin-left:18px; text-decoration:none; font-weight:500; }
   nav a:hover { text-decoration:underline; }
   h1, h2 { font-family:var(--serif); letter-spacing:-.5px; line-height:1.15; }
