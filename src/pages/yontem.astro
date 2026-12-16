@@ -5,12 +5,20 @@ import { COUNTRIES, COUNTRY_NAME } from '../lib/types';
 import { visibleProducts } from '../lib/view';
 import { money, human, host } from '../lib/format';
 import images from '../../data/images.json';
+import auto from '../../data/prices.json';
 const d = loadAll();
 const hidden = d.products.filter(p => !visibleProducts(d).includes(p));
-const sources = new Map<string, Set<string>>();
-for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {})) {
-  const h = host(e!.source); sources.set(h, (sources.get(h) ?? new Set()).add(p.name));
+type Src = Map<string, Set<string>>;
+const autoSrc: Src = new Map(), manualSrc: Src = new Map();
+for (const p of d.products) for (const [c, e] of Object.entries(d.prices[p.id] ?? {})) {
+  const isAuto = (auto as any)[p.id]?.[c]?.source === e!.source;
+  const m = isAuto ? autoSrc : manualSrc, h = host(e!.source);
+  m.set(h, (m.get(h) ?? new Set()).add(p.name));
 }
+const CAT: Record<string, string> = { telefon: 'Telefon', konsol: 'Konsol', otomobil: 'Otomobil', sigara: 'Sigara', akaryakit: 'Akaryakıt' };
+const fmtLayer = (l: any) => l.brackets
+  ? `${l.label} (dilimli: ${l.brackets.map((b: any) => `%${Math.round(b.rate * 100)}`).join(' / ')})`
+  : l.fixed !== undefined ? `${l.label} (${l.fixed} birim başına)` : `${l.label} %${Math.round(l.rate * 100)}`;
 ---
 <Base title="Yöntem · Kazıklı">
   <h1>Yöntem</h1>
@@ -20,6 +28,16 @@ for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {}))
   <p>PS5, YouTube Premium, sigara, otomobil ve Türkiye benzin fiyatları elle girilir. Her birinin kaynağı ve tarihi tabloda yazılıdır.</p>
   <h2>Vergi dökümü</h2>
   <p>Satış fiyatından geriye doğru gidilerek vergisiz fiyat hesaplanır. Vergi oranları resmi kaynaklardan alınır. Doğrulanamayan vergiler hesaba katılmaz ve ürün sayfasında not olarak belirtilir. Bu yüzden bazı ülkelerde vergisiz fiyat olduğundan yüksek görünebilir.</p>
+  <details>
+    <summary>Ülke ve ürün türüne göre kullanılan vergiler</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Ülke</th><th>Ürün türü</th><th>Vergiler (uygulama sırasıyla)</th><th>Not</th></tr></thead>
+      <tbody>{COUNTRIES.flatMap(c => Object.entries(d.taxes.rules[c] ?? {}).map(([k, layers]) => (
+        <tr><td>{COUNTRY_NAME[c]}</td><td>{CAT[k] ?? k}</td>
+          <td>{layers.length ? layers.map((l, i) => <>{i > 0 && ' → '}<a href={l.source.split(' ')[0]}>{fmtLayer(l)}</a></>) : '—'}</td>
+          <td class="small">{d.taxes.notes[c]?.[k] ?? ''}</td></tr>)))}</tbody>
+    </table></div>
+  </details>
   <h2>Çalışma saati</h2>
   <p>Ürün fiyatı, o ülkenin saatlik <strong>brüt</strong> asgari ücretine bölünür.</p>
   <div class="scroll"><table>
@@ -28,7 +46,10 @@ for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {}))
       <tr><td>{COUNTRY_NAME[c]}</td><td class="num">{w.hourly != null ? money(w.hourly, w.currency) : '—'}</td><td>{w.note ?? ''}</td><td><a href={w.source}>{host(w.source)}</a></td></tr>); })}</tbody>
   </table></div>
   <h2>Fiyat kaynakları</h2>
-  <ul>{[...sources].map(([h, ps]) => <li><strong>{h}</strong>: {[...ps].join(', ')}</li>)}</ul>
+  <h3>Otomatik çekilenler</h3>
+  <ul>{[...autoSrc].map(([h, ps]) => <li><strong>{h}</strong>: {[...ps].join(', ')}</li>)}</ul>
+  <h3>Elle girilenler</h3>
+  <ul>{[...manualSrc].map(([h, ps]) => <li><strong>{h}</strong>: {[...ps].join(', ')}</li>)}</ul>
   <p>Döviz kuru: <a href={human(d.rates.source)}>{host(d.rates.source)}</a> ({d.rates.date}).</p>
   {hidden.length > 0 && <>
     <h2>Hazırlanıyor</h2>
@@ -45,3 +66,10 @@ for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {}))
     <li>Bu site satın alma tavsiyesi vermez.</li>
   </ul>
 </Base>
+
+<style>
+  details { margin:12px 0; background:var(--card); border:1px solid var(--line); padding:10px 14px; }
+  summary { cursor:pointer; font-weight:600; }
+  .small { font-size:13px; color:var(--muted); }
+  h3 { font-size:16px; margin:18px 0 6px; }
+</style>

@@ -47,7 +47,7 @@ const notes = priced.filter(r => r.taxNote);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const credit = (images as Record<string, { author: string; source: string; license: string; licenseUrl?: string }>)[product.id];
 ---
-<Base title={`${product.name} · Kazıklı`}>
+<Base title={`${product.name} · Kazıklı`} description={why || `${product.name} fiyatının Türkiye ile diğer ülkelerde karşılaştırması.`}>
   <p class="muted"><a href={`${base}/`}>← Tüm ürünler</a></p>
   <div class="head">
     <ProductImage id={product.id} category={product.category} name={product.name} size="hero" />
