@@ -45,7 +45,7 @@
   "kind": "tax",
   "unit": "litre",
   "maxAgeDays": 21,
-  "note": "Ulusal ortalama pompa fiyatı (AB için haftalık Weekly Oil Bulletin, İngiltere için E10)."
+  "note": "Ulusal ortalama pompa fiyatı (AB için Weekly Oil Bulletin, İngiltere için E10). Türkiye fiyatı İstanbul Avrupa Yakası'na aittir."
  },
  {
   "id": "bigmac",
@@ -54,7 +54,7 @@
   "kind": "income",
   "unit": "adet",
   "maxAgeDays": 220,
-  "note": "Almanya satırı The Economist'in Euro bölgesi ortalamasıdır; Yunanistan, Bulgaristan ve Gürcistan endekste yer almıyor."
+  "note": "The Economist Big Mac endeksi. Almanya, Yunanistan, Bulgaristan ve Gürcistan endekste ayrı ülke olarak yer almıyor."
  },
  {
   "id": "netflix",
@@ -83,13 +83,15 @@
   "name": "Ekmek",
   "category": "gida",
   "kind": "income",
-  "unit": "500 g"
+  "unit": "500 g",
+  "maxAgeDays": 45
  },
  {
   "id": "kira",
   "name": "Kira (şehir merkezi, 1+1)",
   "category": "konut",
   "kind": "income",
-  "unit": "ay"
+  "unit": "ay",
+  "maxAgeDays": 45
  }
 ]

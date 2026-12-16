@@ -163,12 +163,6 @@
    "currency": "GBP",
    "source": "https://github.com/TheEconomist/big-mac-data",
    "fetchedAt": "2026-07-01T00:00:00.000Z"
-  },
-  "DE": {
-   "amount": 6.19,
-   "currency": "EUR",
-   "source": "https://github.com/TheEconomist/big-mac-data",
-   "fetchedAt": "2026-07-01T00:00:00.000Z"
   }
  },
  "benzin": {

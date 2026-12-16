@@ -32,9 +32,9 @@ describe('fetcher parsers (fixtures saved 2026-12-16)', () => {
     expect(netflix.parse(fx('netflix-de.html'))).toEqual({ amount: 15.99, currency: 'EUR' });
     expect(netflix.parse(fx('netflix-us.html'))).toEqual({ amount: 19.99, currency: 'USD' });
   });
-  it('bigmac: latest row per country, euro area for DE, none for GE', () => {
+  it('bigmac: latest row per country, none for DE (euro area) and GE', () => {
     expect(bigmac.parse(fx('bigmac.csv'), 'TR')).toEqual({ amount: 325, currency: 'TRY', date: '2026-07-01' });
-    expect(bigmac.parse(fx('bigmac.csv'), 'DE')!.amount).toBe(6.19);
+    expect(bigmac.parse(fx('bigmac.csv'), 'DE')).toBeNull(); // Euro bölgesi ortalaması Almanya sayılmaz
     expect(bigmac.parse(fx('bigmac.csv'), 'GE')).toBeNull();
   });
   it('rates: inverts TRY-based API rates', () => {

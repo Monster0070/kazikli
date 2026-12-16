@@ -36,6 +36,7 @@ export function productView(d: Data, id: string, now: Date) {
         const b = breakdown(local.amount, layers);
         // Maktu vergi fiyatı aşıyorsa döküm gösterme.
         if (b.base >= 0) {
+          if (r.taxIncomplete) b.slices[0] = { ...b.slices[0], key: 'base-rest', label: 'Vergisiz fiyat + ayrıştırılmayan vergiler' };
           r.breakdown = b;
           const share = (local.amount - b.base) * 100 / local.amount;
           r.taxShareFloor = r.taxIncomplete ? Math.floor(share) : Math.round(share);

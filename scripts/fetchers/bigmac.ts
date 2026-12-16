@@ -3,8 +3,8 @@ import { get } from '../lib/http';
 import type { Fetcher } from './common';
 
 const URL = 'https://raw.githubusercontent.com/TheEconomist/big-mac-data/master/output-data/big-mac-full-index.csv';
-// DE için Euro bölgesi ortalaması kullanılır; GR/BG/GE endekste yok.
-const ISO: Partial<Record<Country, string>> = { TR: 'TUR', US: 'USA', GB: 'GBR', DE: 'EUZ' };
+// Endekste yalnız bu ülkeler var; Euro bölgesi ortalaması tek bir ülkenin fiyatı sayılmaz.
+const ISO: Partial<Record<Country, string>> = { TR: 'TUR', US: 'USA', GB: 'GBR' };
 
 export function parse(csv: string, c: Country): { amount: number; currency: Currency; date: string } | null {
   const iso = ISO[c];

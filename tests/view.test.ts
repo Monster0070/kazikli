@@ -97,3 +97,9 @@ it('uses explicit exclusions even when the note mentions missing taxes', () => {
   expect(row.taxStatus).toBe('excluded');
   expect(row.taxIncomplete).toBe(false);
 });
+
+it('incomplete breakdown labels the base slice as including unsplit taxes', () => {
+  const d2 = { ...data, taxes: { rules: { TR: data.taxes.rules.TR }, notes: { TR: { telefon: 'gümrük ayrıştırılmadı' } } } } as any;
+  const tr = productView(d2, 'tel', now).rows[0];
+  expect(tr.breakdown!.slices[0]).toMatchObject({ key: 'base-rest', label: 'Vergisiz fiyat + ayrıştırılmayan vergiler' });
+});

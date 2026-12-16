@@ -442,14 +442,20 @@
   }
  },
  "excludedFromPrice": {
-  "US": ["telefon", "konsol", "otomobil", "sigara", "akaryakit"]
+  "US": [
+   "telefon",
+   "konsol",
+   "otomobil",
+   "sigara",
+   "akaryakit"
+  ]
  },
  "notes": {
   "US": {
    "telefon": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
    "konsol": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
    "otomobil": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",
-   "sigara": "Tütün özel tüketim vergisi ayrıştırılmadı; vergisiz fiyatın içinde kalır.",
+   "sigara": "Etiket fiyatına satış vergisi dahil değildir. Federal ve eyalet tütün vergileri fiyatın içindedir ama ayrıştırılmadı.",
    "akaryakit": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir."
   },
   "TR": {
