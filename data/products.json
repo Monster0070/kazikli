@@ -4,7 +4,8 @@
   "name": "iPhone 17 (en düşük kapasite)",
   "category": "telefon",
   "kind": "tax",
-  "unit": "adet"
+  "unit": "adet",
+  "note": "Apple'ın ülke mağazasındaki en düşük kapasiteli iPhone 17 fiyatı. Yunanistan, Bulgaristan ve Gürcistan'da Apple'ın çevrimiçi mağazası yok."
  },
  {
   "id": "galaxy-s",
@@ -43,7 +44,8 @@
   "category": "akaryakit",
   "kind": "tax",
   "unit": "litre",
-  "maxAgeDays": 21
+  "maxAgeDays": 21,
+  "note": "Ulusal ortalama pompa fiyatı (AB için haftalık Weekly Oil Bulletin, İngiltere için E10)."
  },
  {
   "id": "bigmac",
@@ -51,7 +53,8 @@
   "category": "yemek",
   "kind": "income",
   "unit": "adet",
-  "maxAgeDays": 220
+  "maxAgeDays": 220,
+  "note": "Almanya satırı The Economist'in Euro bölgesi ortalamasıdır; Yunanistan, Bulgaristan ve Gürcistan endekste yer almıyor."
  },
  {
   "id": "netflix",
