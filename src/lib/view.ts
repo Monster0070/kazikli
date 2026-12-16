@@ -7,6 +7,8 @@ export interface Data { products: Product[]; prices: PriceTable; rates: Rates; t
 
 export interface Row {
   country: Country; local: PriceEntry | null; tryAmount: number | null; stale: boolean;
+  taxStatus?: 'complete' | 'incomplete' | 'excluded' | 'outdated';
+  taxShareFloor?: number;
   breakdown?: { base: number; slices: Slice[] }; taxNote?: string; taxIncomplete?: boolean; hours?: number;
 }
 
@@ -19,12 +21,26 @@ export function productView(d: Data, id: string, now: Date) {
     if (!local) return r;
     if (product.kind === 'tax') {
       const layers = d.taxes.rules[country]?.[product.category];
-      if (layers) {
-        const b = breakdown(local.amount, layers);
-        if (b.base >= 0) r.breakdown = b; // maktu vergi fiyatı aşıyorsa veri tutarsız: döküm gösterme
-      }
       r.taxNote = d.taxes.notes[country]?.[product.category];
-      r.taxIncomplete = !!r.taxNote && /ayrıştırılmadı/.test(r.taxNote);
+      if (layers?.some(layer => Date.parse(local.fetchedAt) < Date.parse(layer.validFrom))) {
+        r.taxStatus = 'outdated';
+      } else if (d.taxes.excludedFromPrice?.[country]?.includes(product.category)) {
+        r.taxStatus = 'excluded';
+      } else if (r.taxNote?.includes('ayrıştırılmadı')) {
+        r.taxStatus = 'incomplete';
+      } else {
+        r.taxStatus = 'complete';
+      }
+      r.taxIncomplete = r.taxStatus === 'incomplete';
+      if (layers && r.taxStatus !== 'outdated') {
+        const b = breakdown(local.amount, layers);
+        // Maktu vergi fiyatı aşıyorsa döküm gösterme.
+        if (b.base >= 0) {
+          r.breakdown = b;
+          const share = (local.amount - b.base) * 100 / local.amount;
+          r.taxShareFloor = r.taxIncomplete ? Math.floor(share) : Math.round(share);
+        }
+      }
     } else {
       const w = d.wages[country];
       const wageTry = w?.hourly != null ? convert(w.hourly, w.currency, d.rates) : null;
