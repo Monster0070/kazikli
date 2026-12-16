@@ -441,6 +441,9 @@
    ]
   }
  },
+ "excludedFromPrice": {
+  "US": ["telefon", "konsol", "otomobil", "sigara", "akaryakit"]
+ },
  "notes": {
   "US": {
    "telefon": "ABD'de etiket fiyatına satış vergisi dahil değildir; eyalete göre %0–10 arası eklenir.",

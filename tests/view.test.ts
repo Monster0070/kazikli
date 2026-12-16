@@ -1,3 +1,4 @@
+import taxes from '../data/taxes.json';
 import { describe, it, expect } from 'vitest';
 import { productView, visibleProducts, type Data } from '../src/lib/view';
 
@@ -46,4 +47,53 @@ it('incomplete tax breakdowns are flagged so they are not compared as if complet
   const v = productView(d2, 'tel', now);
   expect(v.rows.find(r => r.country === 'DE')!.taxIncomplete).toBe(true);
   expect(v.rows.find(r => r.country === 'TR')!.taxIncomplete).toBe(false);
+});
+
+function fuelRow(country: 'TR' | 'US', fetchedAt: string) {
+  const product = { ...data.products[0], category: 'akaryakit' };
+  const price = country === 'TR' ? e(60, 'TRY', fetchedAt) : e(1, 'USD', fetchedAt);
+  const view = productView({
+    ...data, products: [product], taxes: taxes as Data['taxes'],
+    prices: { [product.id]: { [country]: price } },
+  }, product.id, now);
+  return view.rows.find(r => r.country === country)!;
+}
+
+it('withholds the breakdown when even one layer postdates the price', () => {
+  const row = fuelRow('TR', '2026-09-14T00:00:00Z');
+  expect(row.breakdown).toBeUndefined();
+  expect(row.taxStatus).toBe('outdated');
+  expect(row.taxShareFloor).toBeUndefined();
+});
+
+it('applies all layers on their effective date and rounds the complete share', () => {
+  const row = fuelRow('TR', '2026-12-01T00:00:00Z');
+  expect(row.taxStatus).toBe('complete');
+  expect(row.taxShareFloor).toBe(41);
+  expect(productView(data, 'tel', now).rows[0].taxShareFloor).toBe(17);
+});
+
+it('floors incomplete shares and keeps the legacy flag in sync', () => {
+  const row = productView({
+    ...data, taxes: { ...data.taxes, notes: { TR: { telefon: 'ÖTV ayrıştırılmadı.' } } },
+  }, 'tel', now).rows[0];
+  expect(row.taxStatus).toBe('incomplete');
+  expect(row.taxIncomplete).toBe(true);
+  expect(row.taxShareFloor).toBe(16);
+});
+
+it('marks US fuel as excluded while retaining the federal tax', () => {
+  const row = fuelRow('US', '2026-12-16T00:00:00Z');
+  expect(row.taxStatus).toBe('excluded');
+  expect(row.breakdown?.base).toBeCloseTo(0.9514);
+  expect(row.taxShareFloor).toBe(5);
+});
+
+it('uses explicit exclusions even when the note mentions missing taxes', () => {
+  const row = productView({
+    ...data, prices: { tel: { US: e(10, 'USD') } },
+    taxes: { ...taxes as Data['taxes'], notes: { US: { telefon: 'Vergi ayrıştırılmadı.' } } },
+  }, 'tel', now).rows.find(r => r.country === 'US')!;
+  expect(row.taxStatus).toBe('excluded');
+  expect(row.taxIncomplete).toBe(false);
 });

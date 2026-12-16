@@ -9,7 +9,11 @@ export interface Bracket { upTo: number | null; rate: number }
 export interface BracketLayer extends LayerBase { brackets: Bracket[] }
 export type Layer = TaxLayer | BracketLayer;
 export type TaxRules = Partial<Record<Country, Record<string, Layer[]>>>;
-export interface TaxData { rules: TaxRules; notes: Partial<Record<Country, Record<string, string>>> }
+export interface TaxData {
+  rules: TaxRules;
+  notes: Partial<Record<Country, Record<string, string>>>;
+  excludedFromPrice?: Partial<Record<Country, string[]>>;
+}
 export interface Slice { key: string; label: string; amount: number }
 
 const isBracket = (l: Layer): l is BracketLayer => 'brackets' in l;
