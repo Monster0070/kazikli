@@ -1,10 +1,10 @@
 {
  "benzin": {
   "TR": {
-   "amount": 80.26,
+   "amount": 74.94,
    "currency": "TRY",
-   "source": "https://fuel-prices.eu/live/turkey/osm-w-554699358-petrol-ofisi/",
-   "fetchedAt": "2026-09-14T00:00:00.000Z"
+   "source": "https://www.opet.com.tr/akaryakit-fiyatlari/istanbul-avrupa",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
   }
  },
  "ps5": {
@@ -45,6 +45,36 @@
    "currency": "USD",
    "source": "https://www.teknoblog.com/youtube-premium-ne-kadar-oldu-abd-bireysel-plan-1599-dolara-cikti",
    "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "DE": {
+   "amount": 14.99,
+   "currency": "EUR",
+   "source": "https://regionpricing.com/youtube-premium/",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "GB": {
+   "amount": 12.99,
+   "currency": "GBP",
+   "source": "https://regionpricing.com/youtube-premium/",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "GR": {
+   "amount": 10.99,
+   "currency": "EUR",
+   "source": "https://regionpricing.com/youtube-premium/",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "BG": {
+   "amount": 6.64,
+   "currency": "EUR",
+   "source": "https://regionpricing.com/youtube-premium/",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "GE": {
+   "amount": 17.49,
+   "currency": "GEL",
+   "source": "https://regionpricing.com/youtube-premium/",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
   }
  },
  "otomobil": {
@@ -53,6 +83,24 @@
    "currency": "TRY",
    "source": "https://www.webtekno.com/toyota-aralik-2026-fiyat-listesi-h229723.html",
    "fetchedAt": "2026-12-01T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 23325,
+   "currency": "USD",
+   "source": "https://pressroom.toyota.com/built-for-generations-toyota-corolla-celebrates-60-years-with-2027-special-edition/",
+   "fetchedAt": "2026-11-20T00:00:00.000Z"
+  },
+  "GR": {
+   "amount": 21600,
+   "currency": "EUR",
+   "source": "https://www.toyota.gr/new-cars/corolla-sedan",
+   "fetchedAt": "2026-11-09T00:00:00.000Z"
+  },
+  "BG": {
+   "amount": 18870.3,
+   "currency": "EUR",
+   "source": "https://www.toyota.bg/new-cars/offers/corolla-petrol",
+   "fetchedAt": "2026-12-07T00:00:00.000Z"
   }
  },
  "sigara": {
@@ -73,6 +121,94 @@
    "currency": "USD",
    "source": "https://cigprices.com/en/pays/etats-unis/marlboro",
    "fetchedAt": "2026-12-16T00:00:00.000Z"
+  }
+ },
+ "ekmek": {
+  "TR": {
+   "amount": 55.07,
+   "currency": "TRY",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Turkey",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "DE": {
+   "amount": 1.65,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Germany",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 2.94,
+   "currency": "USD",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+States",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "GB": {
+   "amount": 0.99,
+   "currency": "GBP",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+Kingdom",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "GR": {
+   "amount": 1.15,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Greece",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "BG": {
+   "amount": 0.92,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Bulgaria",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "GE": {
+   "amount": 1.78,
+   "currency": "GEL",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Georgia",
+   "fetchedAt": "2026-12-14T00:00:00.000Z"
+  }
+ },
+ "kira": {
+  "TR": {
+   "amount": 28762.92,
+   "currency": "TRY",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Turkey",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "DE": {
+   "amount": 855.65,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Germany",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "US": {
+   "amount": 1715.06,
+   "currency": "USD",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+States",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "GB": {
+   "amount": 1033.13,
+   "currency": "GBP",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+Kingdom",
+   "fetchedAt": "2026-12-16T00:00:00.000Z"
+  },
+  "GR": {
+   "amount": 530.26,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Greece",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "BG": {
+   "amount": 467.87,
+   "currency": "EUR",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Bulgaria",
+   "fetchedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "GE": {
+   "amount": 1399.7,
+   "currency": "GEL",
+   "source": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Georgia",
+   "fetchedAt": "2026-12-14T00:00:00.000Z"
   }
  }
 }
