@@ -23,14 +23,15 @@ const others = priced.filter(r => r.country !== 'TR');
 let why = '';
 if (product.kind === 'tax' && tr.breakdown && tr.local) {
   const big = [...tr.breakdown.slices.slice(1)].sort((a, b) => b.amount - a.amount)[0];
-  const low = others.filter(r => (r.breakdown?.slices.length ?? 0) > 1).sort((a, b) => taxShare(a)! - taxShare(b)!)[0];
-  why = `Türkiye'de ödenen fiyatın içindeki vergi payı: %${num(taxShare(tr)!, 0)}.`
+  const low = others.filter(r => (r.breakdown?.slices.length ?? 0) > 1 && !r.taxIncomplete).sort((a, b) => taxShare(a)! - taxShare(b)!)[0];
+  why = `Türkiye'de ödenen fiyatın içindeki vergi payı: ${tr.taxIncomplete ? 'en az ' : ''}%${num(taxShare(tr)!, 0)}.`
     + (big ? ` En büyük kalem ${big.label} (${money(big.amount, tr.local.currency)}).` : '')
     + (low ? ` Karşılaştırma için ${COUNTRY_LOC[low.country]} bu oran %${num(taxShare(low)!, 0)}.` : '');
 } else if (product.kind === 'income' && tr.hours != null) {
   const fewest = others.filter(r => r.hours != null).sort((a, b) => a.hours! - b.hours!)[0];
-  why = `Türkiye'de asgari ücretli biri bunun için ${num(tr.hours)} saat çalışıyor.`
-    + (fewest ? ` ${COUNTRY_LOC[fewest.country]} ${num(fewest.hours!)} saat yetiyor. Fark vergiden çok gelir ve kur farkından geliyor.` : '');
+  why = `Türkiye'de asgari ücretli biri bunun için ${num(tr.hours)} saat çalışıyor.`;
+  if (fewest && fewest.hours! < tr.hours) why += ` En az saat ${COUNTRY_LOC[fewest.country]}: ${num(fewest.hours!)} saat.`;
+  else if (fewest) why += ` Karşılaştırılan ülkeler arasında en az saat Türkiye'de; sıradaki ${COUNTRY_LOC[fewest.country]} ${num(fewest.hours!)} saat.`;
 }
 const maxHours = Math.max(...priced.map(r => r.hours ?? 0));
 const notes = priced.filter(r => r.taxNote);
@@ -46,7 +47,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   {product.kind === 'tax' && (
     <section>
       <h2>Fiyatın içinde ne var?</h2>
-      <p class="muted">Çubuk uzunluğu fiyatın TL karşılığıdır. Renkler fiyatın hangi kısmının vergi olduğunu gösterir.</p>
+      <p class="muted">Çubuk uzunluğu fiyatın TL karşılığıdır. Renkler fiyatın hangi kısmının vergi olduğunu gösterir. "≥" işareti bazı vergilerin ayrıştırılamadığını, gerçek payın daha yüksek olduğunu belirtir.</p>
       <div class="legend">{[...legend].map(([k, l]) => <span><i style={`background:${color(k)}`}></i>{l}</span>)}</div>
       <div class="bars">
         {priced.map(r => (
@@ -57,7 +58,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 ? r.breakdown.slices.map(s => <span title={`${s.label}: ${money(s.amount, r.local!.currency)}`} style={`flex:${s.amount};background:${color(s.key)}`}></span>)
                 : <span style={`flex:1;background:${color('base')}`}></span>}
             </div>
-            <span class="val mono">{taxShare(r) != null ? `%${num(taxShare(r)!, 0)} vergi` : '—'}</span>
+            <span class="val mono" title={r.taxIncomplete ? 'Bazı vergiler ayrıştırılamadı; gerçek pay daha yüksek' : ''}>{taxShare(r) != null ? `${r.taxIncomplete ? '≥' : ''}%${num(taxShare(r)!, 0)} vergi` : '—'}</span>
           </div>
         ))}
       </div>

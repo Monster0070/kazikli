@@ -7,7 +7,7 @@ export interface Data { products: Product[]; prices: PriceTable; rates: Rates; t
 
 export interface Row {
   country: Country; local: PriceEntry | null; tryAmount: number | null; stale: boolean;
-  breakdown?: { base: number; slices: Slice[] }; taxNote?: string; hours?: number;
+  breakdown?: { base: number; slices: Slice[] }; taxNote?: string; taxIncomplete?: boolean; hours?: number;
 }
 
 export function productView(d: Data, id: string, now: Date) {
@@ -15,12 +15,13 @@ export function productView(d: Data, id: string, now: Date) {
   const row = d.prices[id] ?? {};
   const rows: Row[] = COUNTRIES.map(country => {
     const local = row[country] ?? null;
-    const r: Row = { country, local, tryAmount: local && convert(local.amount, local.currency, d.rates), stale: !!local && isStale(local.fetchedAt, now) };
+    const r: Row = { country, local, tryAmount: local && convert(local.amount, local.currency, d.rates), stale: !!local && isStale(local.fetchedAt, now, product.maxAgeDays) };
     if (!local) return r;
     if (product.kind === 'tax') {
       const layers = d.taxes.rules[country]?.[product.category];
       if (layers) r.breakdown = breakdown(local.amount, layers);
       r.taxNote = d.taxes.notes[country]?.[product.category];
+      r.taxIncomplete = !!r.taxNote && /ayrıştırılmadı/.test(r.taxNote);
     } else {
       const w = d.wages[country];
       const wageTry = w?.hourly != null ? convert(w.hourly, w.currency, d.rates) : null;

@@ -55,3 +55,9 @@ it('taxes.json: every layer has a source and every category resolves', () => {
   const tr = (taxes as any).rules.TR;
   expect(breakdown(100, tr.sigara).slices.reduce((a: number, s: any) => a + s.amount, 0)).toBeCloseTo(100);
 });
+
+it('bracket gap: picks the bracket with the smallest violation (no impossible base under a threshold at the higher rate)', () => {
+  // 100@25% / sınırsız@50%, KDV %20. 160 hiçbir dilimle tam üretilemez: alt dilim base 106.67, üst dilim base 88.89
+  const r = breakdown(160, [otv, L('kdv', 0.2)]);
+  expect(r.base).toBeCloseTo(106.67, 2);
+});

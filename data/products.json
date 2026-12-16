@@ -18,35 +18,40 @@
   "name": "PlayStation 5 Digital Edition",
   "category": "konsol",
   "kind": "tax",
-  "unit": "adet"
+  "unit": "adet",
+  "maxAgeDays": 45
  },
  {
   "id": "otomobil",
   "name": "Toyota Corolla Sedan 1.5 (giriş paketi)",
   "category": "otomobil",
   "kind": "tax",
-  "unit": "adet"
+  "unit": "adet",
+  "maxAgeDays": 45
  },
  {
   "id": "sigara",
   "name": "Marlboro Red (20'li paket)",
   "category": "sigara",
   "kind": "tax",
-  "unit": "paket"
+  "unit": "paket",
+  "maxAgeDays": 45
  },
  {
   "id": "benzin",
   "name": "Benzin (95 oktan)",
   "category": "akaryakit",
   "kind": "tax",
-  "unit": "litre"
+  "unit": "litre",
+  "maxAgeDays": 21
  },
  {
   "id": "bigmac",
   "name": "Big Mac",
   "category": "yemek",
   "kind": "income",
-  "unit": "adet"
+  "unit": "adet",
+  "maxAgeDays": 220
  },
  {
   "id": "netflix",
@@ -67,7 +72,8 @@
   "name": "YouTube Premium Bireysel",
   "category": "abonelik",
   "kind": "income",
-  "unit": "ay"
+  "unit": "ay",
+  "maxAgeDays": 45
  },
  {
   "id": "ekmek",

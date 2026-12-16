@@ -12,8 +12,11 @@ export function merge(prev: PriceTable, results: FetchResult[]): { table: PriceT
     const tag = `${productId}/${country}`;
     if (!entry) { log.push(`${tag}: hata, eski değer korundu (${error ?? 'bilinmiyor'})`); continue; }
     const old = table[productId]?.[country];
-    if (old && old.currency === entry.currency && Math.abs(entry.amount - old.amount) / old.amount > MAX_JUMP) {
-      log.push(`${tag}: aykırı değer ${entry.amount} (önceki ${old.amount}), reddedildi`);
+    if (old && old.currency === entry.currency && Math.abs(entry.amount - old.amount) / old.amount > MAX_JUMP
+        && old.rejected !== entry.amount) {
+      // Aynı değer bir sonraki çalıştırmada da gelirse gerçek zam sayılıp kabul edilir.
+      table[productId]![country] = { ...old, rejected: entry.amount };
+      log.push(`${tag}: aykırı değer ${entry.amount} (önceki ${old.amount}), reddedildi; yarın da gelirse kabul edilecek`);
       continue;
     }
     (table[productId] ??= {})[country] = entry;

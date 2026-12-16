@@ -15,7 +15,7 @@ for (const p of d.products) for (const e of Object.values(d.prices[p.id] ?? {}))
   <h1>Yöntem</h1>
   <p class="lede">Rakamların nereden geldiğini, ne sıklıkla güncellendiğini ve neyi göstermediğini burada anlatıyoruz.</p>
   <h2>Güncelleme</h2>
-  <p>Apple, Samsung, Spotify, Netflix, Big Mac endeksi, AB ve İngiltere akaryakıt fiyatları ile döviz kurları her gece otomatik çekilir. Bir kaynak çalışmazsa son geçerli fiyat tarihiyle birlikte kalır. 14 günden eski fiyatların yanında <span class="badge">güncellenemedi</span> uyarısı çıkar. Bir fiyat bir gecede %50'den fazla değişirse hatalı okunmuş sayılır ve eski değer korunur.</p>
+  <p>Apple, Samsung, Spotify, Netflix, Big Mac endeksi, AB ve İngiltere akaryakıt fiyatları ile döviz kurları her gece otomatik çekilir. Bir kaynak çalışmazsa son geçerli fiyat tarihiyle birlikte kalır. Güncelleme sıklığına göre eski kalan fiyatların (çoğunda 14 gün, Big Mac endeksinde 220 gün, akaryakıtta 21 gün, elle girilenlerde 45 gün) yanında <span class="badge">güncellenemedi</span> uyarısı çıkar. Bir fiyat bir gecede %50'den fazla değişirse önce hatalı okunmuş sayılır; aynı değer ertesi gece de gelirse gerçek değişiklik olarak kabul edilir.</p>
   <p>PS5, YouTube Premium, sigara, otomobil ve Türkiye benzin fiyatları elle girilir. Her birinin kaynağı ve tarihi tabloda yazılıdır.</p>
   <h2>Vergi dökümü</h2>
   <p>Satış fiyatından geriye doğru gidilerek vergisiz fiyat hesaplanır. Vergi oranları resmi kaynaklardan alınır. Doğrulanamayan vergiler hesaba katılmaz ve ürün sayfasında not olarak belirtilir. Bu yüzden bazı ülkelerde vergisiz fiyat olduğundan yüksek görünebilir.</p>

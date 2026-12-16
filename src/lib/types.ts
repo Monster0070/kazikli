@@ -15,10 +15,14 @@ export const CURRENCY_OF: Record<Country, Currency> = {
 export type ProductKind = 'tax' | 'income';
 export interface Product {
   id: string; name: string; category: string; kind: ProductKind; unit: string; note?: string;
+  /** verinin kaç günden sonra eski sayılacağı (varsayılan 14) */
+  maxAgeDays?: number;
 }
 
 export interface PriceEntry {
   amount: number; currency: Currency; source: string; fetchedAt: string;
+  /** reddedilen aykırı değer; aynısı tekrar gelirse kabul edilir */
+  rejected?: number;
 }
 export type PriceRow = Partial<Record<Country, PriceEntry>>;
 export type PriceTable = Record<string, PriceRow>;

@@ -33,3 +33,13 @@ describe('merge', () => {
     expect(prev.x.DE.amount).toBe(100);
   });
 });
+
+describe('merge: confirmed big jump', () => {
+  it('accepts a >50% jump once the same value is seen on two consecutive runs', () => {
+    const r1 = merge({ x: { TR: e(150, 'TRY') } }, [{ productId: 'x', country: 'TR', entry: e(230, 'TRY') }]);
+    expect(r1.table.x.TR!.amount).toBe(150);
+    const r2 = merge(r1.table, [{ productId: 'x', country: 'TR', entry: e(230, 'TRY') }]);
+    expect(r2.table.x.TR!.amount).toBe(230);
+    expect(r2.table.x.TR!.rejected).toBeUndefined();
+  });
+});

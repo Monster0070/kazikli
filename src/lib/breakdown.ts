@@ -40,18 +40,20 @@ function* combos(sizes: number[]): Generator<number[]> {
 /** Perakende fiyattan vergisiz tabanı geri çözer ve katmanlara ayırır. Dilimlerin toplamı = retail. */
 export function breakdown(retail: number, layers: Layer[]): { base: number; slices: Slice[] } {
   const bl = layers.filter(isBracket);
-  let chosen: { base: number; amounts: number[] } | null = null;
+  let chosen: { base: number; amounts: number[]; miss: number } | null = null;
   for (const choice of combos(bl.map(l => l.brackets.length))) {
     // Seçili dilimlerle toplam, tabanın doğrusal fonksiyonudur: total = a*base + c
     const c = forward(0, layers, choice).total;
     const a = forward(1, layers, choice).total - c;
     const base = (retail - c) / a;
     const f = forward(base, layers, choice);
-    const fits = f.matrah.every((m, i) => {
-      const up = bl[i].brackets[choice[i]].upTo;
-      return up === null || m <= up + 1e-9;
-    });
-    if (fits) { chosen = { base, amounts: f.amounts }; break; }
+    // Matrahın seçili dilimin [önceki üst sınır, üst sınır] aralığına uzaklığı; 0 = tam uyum.
+    const miss = f.matrah.reduce((acc, m, i) => {
+      const br = bl[i].brackets, up = br[choice[i]].upTo, lo = choice[i] > 0 ? br[choice[i] - 1].upTo! : -Infinity;
+      return acc + Math.max(0, up === null ? 0 : m - up) + Math.max(0, lo - m);
+    }, 0);
+    if (!chosen || miss < chosen.miss - 1e-9) chosen = { base, amounts: f.amounts, miss };
+    if (miss <= 1e-9) break;
   }
   if (!chosen) throw new Error('breakdown: uygun dilim yok');
   return {

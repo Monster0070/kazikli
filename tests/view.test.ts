@@ -7,8 +7,9 @@ const data: Data = {
     { id: 'tel', name: 'Tel', category: 'telefon', kind: 'tax', unit: 'adet' },
     { id: 'abo', name: 'Abo', category: 'abonelik', kind: 'income', unit: 'ay' },
     { id: 'tek', name: 'Tek', category: 'x', kind: 'income', unit: 'ay' },
+    { id: 'yavas', name: 'Yavaş', category: 'x', kind: 'income', unit: 'ay', maxAgeDays: 200 },
   ],
-  prices: { tel: { TR: e(120, 'TRY'), DE: e(10, 'EUR', '2026-11-20T00:00:00Z') }, abo: { TR: e(100, 'TRY'), DE: e(5, 'EUR') }, tek: { TR: e(1, 'TRY') } },
+  prices: { tel: { TR: e(120, 'TRY'), DE: e(10, 'EUR', '2026-11-20T00:00:00Z') }, abo: { TR: e(100, 'TRY'), DE: e(5, 'EUR') }, tek: { TR: e(1, 'TRY') }, yavas: { TR: e(1, 'TRY', '2026-07-01T00:00:00Z') } },
   rates: { base: 'TRY', date: '2026-12-16', perUnit: { TRY: 1, EUR: 40 }, source: 'r' },
   taxes: { rules: { TR: { telefon: [{ key: 'kdv', label: 'KDV', rate: 0.2, on: 'running', source: 's', validFrom: 'x' }] } }, notes: {} },
   wages: { TR: { hourly: 50, currency: 'TRY', source: 's', validFrom: 'x' }, DE: { hourly: 10, currency: 'EUR', source: 's', validFrom: 'x' } } as any,
@@ -35,4 +36,14 @@ describe('productView', () => {
   it('products with fewer than 2 priced countries are hidden', () => {
     expect(visibleProducts(data).map(p => p.id)).toEqual(['tel', 'abo']);
   });
+});
+
+it('stale threshold follows product maxAgeDays (Big Mac is published twice a year)', () => {
+  expect(productView(data, 'yavas', now).rows[0].stale).toBe(false);
+});
+it('incomplete tax breakdowns are flagged so they are not compared as if complete', () => {
+  const d2 = { ...data, taxes: { rules: { TR: data.taxes.rules.TR, DE: { telefon: [] } }, notes: { DE: { telefon: 'ayrıştırılmadı' } } } } as any;
+  const v = productView(d2, 'tel', now);
+  expect(v.rows.find(r => r.country === 'DE')!.taxIncomplete).toBe(true);
+  expect(v.rows.find(r => r.country === 'TR')!.taxIncomplete).toBe(false);
 });
