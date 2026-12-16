@@ -33,6 +33,20 @@ En az iki ülkede fiyatı olmayan ürünler sitede gösterilmez.
 
 ## Yayın
 
-`.github/workflows/update.yml` her gece 03:00 UTC'de fiyatları günceller, değişiklik varsa commit eder ve GitHub Pages'e yayınlar. Depo ayarlarında Pages kaynağı "GitHub Actions" olmalı.
+Site GitHub Pages'te `gh-pages` dalından yayınlanır: https://monster0070.github.io/kazikli/
+
+- Elle yayın: `scripts/deploy.sh` (önce fiyatları çekmek için `scripts/deploy.sh --update`).
+- Gece otomatik güncelleme: `ci/update.yml` hazır, ancak `gh` oturumunda `workflow` izni olmadığı için henüz etkin değil. Etkinleştirmek için:
+  1. `gh auth refresh -s workflow`
+  2. `git mv ci/update.yml .github/workflows/update.yml && git commit -m "ci: gece güncellemesi" && git push`
+  3. `gh api -X PUT repos/Monster0070/kazikli/pages -f build_type=workflow`
+
+## Alan adı (kazıklı.io)
+
+`kazıklı.io` Türkçe karakter içerdiği için DNS'te Punycode biçimiyle kullanılır: `xn--kazkl-p4ac.io` (alan adını satın alırken bu biçimi kontrol edin). Alan adı alındıktan sonra:
+
+1. DNS'te `CNAME` kaydı: `www` → `monster0070.github.io`; kök alan için GitHub Pages A kayıtları (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
+2. `public/CNAME` dosyasına alan adını yazın, `astro.config.mjs` içinde `site` alanını yeni adrese, `BASE`'i `/` yapın (deploy betiğindeki `SITE`/`BASE` değerleri dahil).
+3. Depo ayarlarında Pages → Custom domain ve "Enforce HTTPS".
 
 Akaryakıt verisi: [fuel-prices.eu](https://www.fuel-prices.eu) (CC BY 4.0).

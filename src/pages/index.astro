@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductImage from '../components/ProductImage.astro';
 import { loadAll } from '../lib/data';
 import { productView, visibleProducts } from '../lib/view';
-import { COUNTRY_NAME } from '../lib/types';
+import { COUNTRY_NAME, COUNTRIES } from '../lib/types';
 import { money, pct } from '../lib/format';
 
 const d = loadAll();
@@ -13,10 +13,25 @@ const views = visibleProducts(d).map(p => productView(d, p.id, now));
 const CAT: Record<string, string> = { telefon: 'Elektronik', konsol: 'Elektronik', otomobil: 'Otomobil', sigara: 'Tütün', akaryakit: 'Akaryakıt', yemek: 'Yemek', abonelik: 'Dijital abonelikler', gida: 'Gıda', konut: 'Konut' };
 const groups = new Map<string, typeof views>();
 for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.set(g, [...(groups.get(g) ?? []), v]); }
+const others = COUNTRIES.filter(c => c !== 'TR');
+/** Kartın ülke filtresi için: her ülkeye göre Türkiye farkı (metin). */
+const diffs = (v: (typeof views)[number]) => {
+  const tr = v.rows[0].tryAmount;
+  return Object.fromEntries(others.map(c => {
+    const o = v.rows.find(r => r.country === c)?.tryAmount;
+    return [c, tr != null && o ? pct(((tr - o) / o) * 100) : null];
+  }));
+};
 ---
 <Base title="Kazıklı · Türkiye neden bu kadar pahalı?">
   <h1>Türkiye'de neden <em>bu fiyat</em>?</h1>
-  <p class="lede">Aynı ürünün Türkiye'deki fiyatını 6 ülkeyle karşılaştırıyoruz. Farkın ne kadarının vergiden, ne kadarının kurdan ve gelirden geldiğini gösteriyoruz.</p>
+  <p class="lede">Aynı ürünün Türkiye'deki fiyatını en fazla 6 ülkeyle karşılaştırıyoruz. Vergi kaynaklı ürünlerde fiyatın ne kadarının vergi olduğunu, diğerlerinde asgari ücretle kaç saat çalışmak gerektiğini gösteriyoruz.</p>
+  <label class="filter">Karşılaştır:
+    <select id="ulke">
+      <option value="">En ucuz ülke</option>
+      {others.map(c => <option value={c}>{COUNTRY_NAME[c]}</option>)}
+    </select>
+  </label>
   {[...groups].map(([g, vs]) => (
     <section>
       <h2>{g}</h2>
@@ -24,19 +39,21 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
         {vs.map(v => {
           const tr = v.rows[0];
           return (
-            <a class="card" href={`${base}/urun/${v.product.id}/`}>
+            <a class="card" href={`${base}/urun/${v.product.id}/`} data-diffs={JSON.stringify(diffs(v))}>
               <ProductImage id={v.product.id} category={v.product.category} name={v.product.name} />
               <span class="kind">{v.product.kind === 'tax' ? 'Vergi farkı' : 'Gelir farkı'}</span>
               <strong>{v.product.name}</strong>
               <span class="tr mono">{tr.local ? money(tr.local.amount, tr.local.currency) : 'Türkiye: veri yok'}</span>
               {v.rows.some(r => r.stale) && <span class="badge">bazı fiyatlar eski</span>}
               {v.trDiffPercent != null && v.cheapest && (
-                <span class={v.trDiffPercent > 0 ? 'diff up' : 'diff down'}>
+                <span class:list={['diff', 'cheapest', v.trDiffPercent > 0 ? 'up' : 'down']}>
                   {v.cheapest.country === 'TR'
                     ? <>En ucuz Türkiye ({pct(v.trDiffPercent)} sonraki ülkeye göre)</>
                     : <>En ucuz {COUNTRY_NAME[v.cheapest.country]} · Türkiye {pct(v.trDiffPercent)}</>}
                 </span>
               )}
+              <span class="diff by-country" hidden></span>
+              <span class="count muted">{v.rows.filter(r => r.local).length - 1} ülkeyle karşılaştırıldı</span>
             </a>
           );
         })}
@@ -44,7 +61,25 @@ for (const v of views) { const g = CAT[v.product.category] ?? 'Diğer'; groups.s
     </section>
   ))}
 </Base>
+<script is:inline define:vars={{ names: COUNTRY_NAME }}>
+  const sel = document.getElementById('ulke');
+  const loc = { DE: "Almanya'ya", US: "ABD'ye", GB: "Birleşik Krallık'a", GR: "Yunanistan'a", BG: "Bulgaristan'a", GE: "Gürcistan'a" };
+  sel.addEventListener('change', () => {
+    const c = sel.value;
+    for (const card of document.querySelectorAll('a.card[data-diffs]')) {
+      const by = card.querySelector('.by-country'), ch = card.querySelector('.cheapest');
+      if (!c) { by.hidden = true; if (ch) ch.hidden = false; continue; }
+      const d = JSON.parse(card.dataset.diffs)[c];
+      by.hidden = false; if (ch) ch.hidden = true;
+      by.textContent = d ? `${loc[c]} göre Türkiye ${d}` : `${names[c]}: veri yok`;
+      by.className = 'diff by-country ' + (!d ? 'muted' : d.startsWith('+') ? 'up' : 'down');
+    }
+  });
+</script>
 <style>
+  .filter { display:inline-flex; gap:8px; align-items:center; margin-top:8px; font-weight:500; }
+  .filter select { font:inherit; padding:6px 10px; border:1px solid var(--ink); background:var(--card); border-radius:3px; }
+  .count { font-size:12px; }
   em { font-style:italic; color:var(--tr); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
   .card { overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:4px; text-decoration:none; transition:transform .12s, box-shadow .12s; }
